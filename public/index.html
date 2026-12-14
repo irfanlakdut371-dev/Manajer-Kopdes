@@ -1,0 +1,1687 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>KOPDES WORKPLAN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Tata letak: sidebar hijau tua, area kerja netral. */
+:root{--bg:#f3f5f4;--surface:#fff;--surface2:#f7f9f8;--fg:#17211d;--muted:#5d6b65;--line:#dfe5e2;
+--brand:#124631;--brand2:#1c6b4a;--on-brand:#fff;--side:#0f3a29;--side-fg:#cfe0d8;--side-on:#1d5a41;
+--good:#1f8a5b;--info:#3a78c2;--crit:#d04a4a;--warn:#946200;--serious:#b4551b;
+--good-bg:#e3f3eb;--info-bg:#e6eff9;--crit-bg:#fbe9e9;--warn-bg:#fcf1d6;--serious-bg:#fbeadf;--mute-bg:#ebefed;
+--font:"Plus Jakarta Sans",system-ui,sans-serif;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1512;--surface:#17201c;--surface2:#1c2722;--fg:#e6ede9;--muted:#9bada4;--line:#2b3933;
+--brand:#2a7a56;--brand2:#7fd0a9;--side:#0b2a1e;--side-fg:#bcd3c8;--side-on:#184a35;--good:#2a9d6a;--info:#4a8ad4;--crit:#d95f5f;--warn:#e5b54a;--serious:#e8935a;
+--good-bg:#163427;--info-bg:#18283c;--crit-bg:#3a1e1e;--warn-bg:#372c12;--serious-bg:#38251a;--mute-bg:#25302b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1512;--surface:#17201c;--surface2:#1c2722;--fg:#e6ede9;--muted:#9bada4;--line:#2b3933;
+--brand:#2a7a56;--brand2:#7fd0a9;--side:#0b2a1e;--side-fg:#bcd3c8;--side-on:#184a35;--good:#2a9d6a;--info:#4a8ad4;--crit:#d95f5f;--warn:#e5b54a;--serious:#e8935a;
+--good-bg:#163427;--info-bg:#18283c;--crit-bg:#3a1e1e;--warn-bg:#372c12;--serious-bg:#38251a;--mute-bg:#25302b;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--font)}
+h1,h2,h3,p{margin:0}h1{font-size:20px}h2{font-size:15px;text-wrap:balance}h3{font-size:13.5px;margin-top:4px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:8px 10px;width:100%;min-width:0}
+input[type=checkbox]{width:auto}
+small{font-size:12px;color:var(--muted)}.muted{color:var(--muted);font-size:13px}.block{display:block}.center{text-align:center}.mono{font-family:var(--mono);font-size:12px;white-space:nowrap}
+.row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--brand);color:var(--on-brand);border:1px solid var(--brand);border-radius:7px;padding:8px 14px;font-weight:600;white-space:nowrap}
+.btn.ghost{background:var(--surface);color:var(--fg);border-color:var(--line)}.btn.danger{background:var(--crit);border-color:var(--crit)}
+.btn.sm{padding:4px 10px;font-size:12.5px}.btn:disabled{opacity:.5}
+.link{background:none;border:0;padding:0;color:var(--brand2);font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:2px}
+.icon-btn{background:none;border:0;padding:6px;border-radius:6px;display:inline-flex;position:relative}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:var(--side-fg);position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:2px;padding:16px 10px}
+.brand{color:#fff;padding:0 10px 16px;letter-spacing:.04em;font-size:15px}.brand b{font-weight:800}.brand small{display:block;color:var(--side-fg);letter-spacing:0;margin-top:4px}
+.side button{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:9px 10px;border-radius:7px;text-align:left}
+.side button:hover,.side button.on{background:var(--side-on);color:#fff}.side button span{flex:1}
+.side em,.bell em{font-style:normal;font-size:11px;font-weight:700;background:var(--crit);color:#fff;border-radius:9px;padding:0 6px;line-height:17px}
+.me{margin-top:auto;border-top:1px solid #ffffff26;padding:12px 10px 0;display:flex;flex-direction:column}.me b{color:#fff}.me small{color:var(--side-fg)}.me button{padding:8px 0;background:none!important}
+.main{min-width:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:10px;background:var(--surface);border-bottom:1px solid var(--line);padding:11px max(20px,env(safe-area-inset-right,0px)) 11px 20px}
+.top h1{flex:1}.burger{display:none}.bell em{position:absolute;top:-2px;right:-4px}
+.bell-pop{position:absolute;right:12px;top:100%;width:min(380px,calc(100vw - 24px));max-height:70vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px #0003;padding:6px}
+.bell-pop button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:9px;text-align:left}
+.sample{background:var(--warn-bg);color:var(--fg);padding:7px 20px;font-size:12.5px;display:flex;gap:8px;flex-wrap:wrap}.sample .link{font-size:12.5px}
+.content{padding:18px 20px 40px;max-width:1240px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.summary{display:grid;grid-template-columns:260px minmax(0,1fr);gap:14px}
+.hero{background:var(--side);color:#fff;border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.hero strong{font-size:52px;line-height:1;font-weight:800}.hero small{color:#cfe0d8}.hero .bar{background:#ffffff2e}.hero .bar i{background:#7fd0a9}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-align:left;display:flex;flex-direction:column}
+.kpi:disabled{opacity:1}.kpi:not(:disabled):hover{border-color:var(--brand2)}.kpi strong{font-size:26px;font-variant-numeric:tabular-nums}.kpi span{color:var(--muted);font-size:12.5px}
+.kpi.good strong{color:var(--good)}.kpi.info strong{color:var(--info)}.kpi.crit strong{color:var(--crit)}.kpi.crit{background:var(--crit-bg)}.kpi.warn strong{color:var(--warn)}.kpi.serious strong{color:var(--serious)}
+.badge{display:inline-block;align-self:flex-start;border-radius:20px;padding:1px 9px;font-size:11.5px;font-weight:600;white-space:nowrap;background:var(--mute-bg);color:var(--muted)}
+.badge.good{background:var(--good-bg);color:var(--good)}.badge.info{background:var(--info-bg);color:var(--info)}.badge.crit{background:var(--crit-bg);color:var(--crit)}.badge.warn{background:var(--warn-bg);color:var(--warn)}.badge.serious{background:var(--serious-bg);color:var(--serious)}
+.prio{font-size:12px;font-weight:600;white-space:nowrap}.prio::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;background:var(--muted)}
+.p-sedang::before{background:var(--info)}.p-tinggi::before{background:var(--serious)}.p-mendesak::before{background:var(--crit)}.p-mendesak{color:var(--crit)}
+.follow{list-style:none;margin:0;padding:0}.follow li+li{border-top:1px solid var(--line)}
+.follow button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;padding:9px 2px;text-align:left}.follow button:hover{background:var(--surface2)}
+.follow b{display:block;font-weight:600}.follow small{display:block}
+.chart{display:flex;flex-direction:column;gap:9px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.chart-row{display:grid;grid-template-columns:minmax(80px,150px) minmax(0,1fr) 40px;gap:2px 10px;align-items:center}
+.chart-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}.chart-val{text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums}.chart-note{grid-column:2/-1}
+.track{display:flex;gap:2px;height:14px}.track i{height:100%;min-width:3px}.track i:last-child{border-radius:0 4px 4px 0}.track.grid{background:var(--mute-bg);border-radius:0 4px 4px 0}
+.s-good{background:var(--good)}.s-info{background:var(--info)}.s-crit{background:var(--crit)}
+.bar{height:7px;background:var(--mute-bg);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
+.toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.toolbar>input{max-width:320px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.filters>*{flex:1 1 160px;max-width:260px}
+.seg{display:flex;flex-wrap:wrap;gap:2px;background:var(--mute-bg);padding:3px;border-radius:9px;align-self:flex-start}
+.seg button{background:none;border:0;border-radius:7px;padding:6px 12px;color:var(--muted);font-weight:600}.seg button[aria-selected=true]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px #0002}
+.tbl-wrap{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.tbl tr.click{cursor:pointer}.tbl tbody tr:hover{background:var(--surface2)}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+.kanban{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--mute-bg);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.col h3{display:flex;justify-content:space-between;gap:6px;margin:2px 4px;font-size:12.5px}
+.kcard{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal-h,.cal-d{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px}.cal-h{font-size:11.5px;font-weight:700;color:var(--muted)}
+.cal-d{min-height:92px;display:flex;flex-direction:column;gap:3px}.cal-d.off{background:var(--surface2);color:var(--muted)}.cal-d.today>span{background:var(--brand);color:#fff;border-radius:10px;padding:0 7px;align-self:flex-start}
+.chip{border:0;border-radius:4px;padding:1px 5px;font-size:11px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--mute-bg)}
+.chip.proses{background:var(--info-bg)}.chip.selesai{background:var(--good-bg)}.chip.terlambat{background:var(--crit-bg)}.chip.verifikasi{background:var(--warn-bg)}.chip.revisi{background:var(--serious-bg)}
+.agenda{display:none}
+.overlay{position:fixed;inset:0;background:#07120d99;z-index:20;display:flex;justify-content:center;align-items:flex-start;padding:calc(24px + env(safe-area-inset-top,0px)) 12px 24px;overflow-y:auto}
+.modal{background:var(--surface);border-radius:12px;width:100%;max-width:520px;margin:auto 0;box-shadow:0 24px 60px #0005}.modal.wide{max-width:720px}
+.modal>header{display:flex;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.modal-b{padding:16px 18px;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field>span{font-size:12.5px;font-weight:600}
+.check{display:flex;gap:8px;align-items:center}.form-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.form-err{color:var(--crit);font-size:13px;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0}.facts dt{font-size:11.5px;color:var(--muted)}.facts dd{margin:0;font-weight:600}
+.ev{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px;flex-wrap:wrap}.ev .grow{min-width:150px;overflow-wrap:anywhere}
+.ev img{width:64px;height:64px;object-fit:cover;border-radius:6px}.ev-ico{width:44px;height:44px;display:grid;place-items:center;background:var(--mute-bg);border-radius:6px;font-size:11px;font-weight:700}
+.upload{position:relative;border:1px dashed var(--brand2);border-radius:8px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
+.upload input{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%}
+.panel{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;align-items:stretch}.panel>.btn{align-self:flex-start}
+.rating{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rating button{width:34px;height:34px;border-radius:7px;border:1px solid var(--line);background:var(--surface);font-weight:700}.rating button[aria-checked=true]{background:var(--brand);color:#fff}
+.note-form{display:flex;gap:8px;flex-wrap:wrap}.note-form input{flex:1 1 220px;width:auto}
+.timeline{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.alert{border-radius:8px;padding:10px 14px}.alert.crit{background:var(--crit-bg)}
+.person summary{display:flex;gap:10px;align-items:center;cursor:pointer;flex-wrap:wrap}.person .grow{min-width:180px}
+.progress-line{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:6px 0 3px}
+.score-head{display:flex;gap:16px;align-items:center}.score-head strong{font-size:48px;line-height:1;font-weight:800;color:var(--brand2)}.score{font-size:17px}
+.formula{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0}.formula dt{font-weight:700}.formula dt b{color:var(--brand2)}.formula dd{margin:0;color:var(--muted);font-size:12.5px}
+.sample-mark{color:var(--crit);font-weight:700;font-size:12.5px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;max-width:calc(100vw - 32px);box-shadow:0 8px 24px #0004}.toast.bad{background:var(--crit);color:#fff}
+.login{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.login-brand{background:var(--side);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.login-brand h1{font-size:clamp(36px,5vw,60px);line-height:1;font-weight:800;letter-spacing:-.02em}.login-brand p{max-width:40ch;color:#cfe0d8}.login-brand small{color:#7fd0a9}
+.login-card{padding:32px max(20px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;justify-content:center;gap:16px;width:100%;max-width:420px;margin:0 auto}
+.login-card form,.demo{display:flex;flex-direction:column;gap:10px}.demo{border-top:1px solid var(--line);padding-top:16px}.demo .btn{white-space:normal}
+.scrim{display:none}
+@media (max-width:900px){
+ .shell{grid-template-columns:minmax(0,1fr)}.burger{display:inline-flex}
+ .side{position:fixed;z-index:15;left:0;width:250px;height:100%;transform:translateX(-102%);visibility:hidden;transition:transform .2s,visibility .2s}
+ .side.open{transform:none;visibility:visible}.scrim{display:block;position:fixed;inset:0;background:#0007;z-index:14}
+ .summary{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+ .content{padding:14px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}.top{padding-left:12px}.sample{padding-inline:16px}
+ .form{grid-template-columns:minmax(0,1fr)}.login{grid-template-columns:1fr}.login-brand{padding:32px 20px}
+ .filters>*{max-width:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+ .tbl tr{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;padding:6px 0}
+ .tbl td{border:0;padding:3px 10px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
+ .tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px}.tbl td>*{justify-self:start}
+ .cal{display:none}.agenda{display:flex;flex-direction:column;gap:6px}.agenda button{display:flex;flex-direction:column;align-items:flex-start;background:none;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:left}
+ .chart-row{grid-template-columns:96px minmax(0,1fr) 34px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.side,.top,.no-print,.toast{display:none!important}.shell{display:block}.content{padding:0;max-width:none}body{background:#fff;color:#000}.card{border:0;padding:0;break-inside:auto}}
+.ev .grow>b,.ev .grow>small{display:block}
+</style>
+<div id="root"><p style="padding:24px 16px">Memuat KOPDES WORKPLAN…</p></div>
+<script src="/vendor/react.production.min.js"></script>
+<script src="/vendor/react-dom.production.min.js"></script>
+<script src="/vendor/jspdf.umd.min.js"></script>
+<script src="/vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="/vendor/xlsx.full.min.js"></script>
+<script>
+(() => {
+  // src/lib/util.js
+  var pad = (n, w = 2) => String(n).padStart(w, "0");
+  var toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  var today = () => toISO(/* @__PURE__ */ new Date());
+  var parse = (s) => {
+    const [y, m, d] = s.slice(0, 10).split("-").map(Number);
+    return new Date(y, m - 1, d);
+  };
+  var addDays = (s, n) => {
+    const d = parse(s);
+    d.setDate(d.getDate() + n);
+    return toISO(d);
+  };
+  var diffDays = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+  var BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  var fmtDate = (s) => {
+    if (!s) return "-";
+    const d = parse(s);
+    return `${d.getDate()} ${BULAN[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`;
+  };
+  var fmtStamp = (iso) => {
+    const d = new Date(iso);
+    return `${fmtDate(toISO(d))}, ${pad(d.getHours())}.${pad(d.getMinutes())}`;
+  };
+  var localDay = (iso) => iso ? toISO(new Date(iso)) : null;
+  var monthStart = (s, off = 0) => {
+    const d = parse(s);
+    return toISO(new Date(d.getFullYear(), d.getMonth() + off, 1));
+  };
+  var monthEnd = (s, off = 0) => {
+    const d = parse(s);
+    return toISO(new Date(d.getFullYear(), d.getMonth() + off + 1, 0));
+  };
+  var weekStart = (s) => addDays(s, -((parse(s).getDay() + 6) % 7));
+  var uid = (p) => p + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  var sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
+  var pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  var fmtSize = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+
+  // src/domain/rules.js
+  var PRIORITAS = ["Rendah", "Sedang", "Tinggi", "Mendesak"];
+  var STATUS = {
+    belum: "Belum dikerjakan",
+    proses: "Dalam proses",
+    verifikasi: "Menunggu verifikasi",
+    selesai: "Selesai",
+    revisi: "Ditolak / perlu revisi",
+    terlambat: "Terlambat"
+  };
+  var ROLE_LABEL = { manajer: "Admin / Manajer", kepala: "Kepala Unit", pegawai: "Pegawai" };
+  var EMP_STATUS = ["Tetap", "Kontrak", "Paruh Waktu", "Magang", "Nonaktif"];
+  var LEVELS = ["Tahunan", "Bulanan", "Mingguan", "Harian"];
+  var REALISASI = ["Belum mulai", "Berjalan", "Tercapai", "Tertunda"];
+  var effStatus = (t) => t.status === "selesai" || t.status === "verifikasi" ? t.status : t.deadline < today() ? "terlambat" : t.status;
+  var daysLeft = (t) => diffDays(today(), t.deadline);
+  var emp = (db, id) => db.employees.find((e) => e.id === id);
+  var empName = (db, id) => emp(db, id)?.name || "-";
+  var unitName = (db, id) => db.units.find((u) => u.id === id)?.name || "-";
+  var isActive = (e) => e.status !== "Nonaktif";
+  var headedUnits = (db, id) => db.units.filter((u) => u.headId === id).map((u) => u.id);
+  var roleOf = (db, e) => e.isManager ? "manajer" : headedUnits(db, e.id).length ? "kepala" : "pegawai";
+  var PAGES = {
+    manajer: ["dashboard", "tugas", "monitoring", "workplan", "bukti", "kinerja", "laporan", "pegawai", "unit", "pengaturan"],
+    kepala: ["dashboard", "tugas", "monitoring", "workplan", "bukti", "kinerja", "laporan"],
+    pegawai: ["dashboard", "tugas", "workplan", "bukti", "kinerja", "laporan"]
+  };
+  function access(db, user) {
+    const role = roleOf(db, user);
+    const mine = headedUnits(db, user.id);
+    const isMgr = role === "manajer";
+    const assignUnits = isMgr ? db.units.map((u) => u.id) : db.units.filter((u) => u.headId === user.id && u.canAssign).map((u) => u.id);
+    const seesTask = (t) => isMgr || t.assigneeId === user.id || mine.includes(t.unitId);
+    const seesEmp = (e) => isMgr || e.id === user.id || mine.includes(e.unitId);
+    const headOf = (t) => mine.includes(t.unitId);
+    return {
+      role,
+      isMgr,
+      user,
+      units: mine,
+      assignUnits,
+      seesTask,
+      seesEmp,
+      tasks: db.tasks.filter(seesTask),
+      employees: db.employees.filter(seesEmp),
+      unitList: isMgr ? db.units : db.units.filter((u) => mine.includes(u.id) || u.id === user.unitId),
+      plans: db.workplans.filter((p) => isMgr || p.ownerId === user.id || mine.includes(p.unitId)),
+      canCreateTask: assignUnits.length > 0,
+      canEditTask: (t) => t.status !== "selesai" && (isMgr || t.createdBy === user.id && assignUnits.includes(t.unitId)),
+      canDeleteTask: (t) => isMgr || t.createdBy === user.id && t.status === "belum" && assignUnits.includes(t.unitId),
+      canWork: (t) => t.assigneeId === user.id && ["belum", "proses", "revisi"].includes(t.status),
+      canDirect: (t) => t.status !== "selesai" && t.assigneeId !== user.id && (isMgr || headOf(t)),
+      canPrecheck: (t) => !isMgr && t.status === "verifikasi" && headOf(t) && t.assigneeId !== user.id,
+      canVerify: (t) => isMgr && t.status === "verifikasi" && t.assigneeId !== user.id,
+      canUpdatePlan: (p) => isMgr || p.ownerId === user.id || mine.includes(p.unitId)
+    };
+  }
+  function attention(db, a) {
+    const out = [];
+    for (const t of a.tasks) {
+      const s = effStatus(t), d = daysLeft(t), own = t.assigneeId === a.user.id;
+      if (a.canVerify(t)) out.push({ t, level: "info", rank: 2, text: "Menunggu verifikasi Anda" });
+      else if (a.canPrecheck(t) && !t.precheck) out.push({ t, level: "info", rank: 2, text: "Perlu pemeriksaan awal bukti" });
+      else if (s === "terlambat") out.push({ t, level: "crit", rank: 0, text: `Terlambat ${-d} hari` });
+      else if (s === "revisi") out.push({ t, level: "warn", rank: 1, text: "Perlu revisi" });
+      else if ((s === "belum" || s === "proses") && d <= db.settings.dueSoonDays)
+        out.push({ t, level: "warn", rank: 3, text: d === 0 ? "Deadline hari ini" : `Deadline ${d} hari lagi` });
+      else if (own && s === "belum") out.push({ t, level: "info", rank: 4, text: "Belum mulai dikerjakan" });
+    }
+    const pr = (t) => PRIORITAS.indexOf(t.priority);
+    return out.sort((x, y) => x.rank - y.rank || pr(y.t) - pr(x.t) || x.t.deadline.localeCompare(y.t.deadline));
+  }
+
+  // src/ui/kit.jsx
+  var AppCtx = React.createContext(null);
+  var useApp = () => React.useContext(AppCtx);
+  var P = {
+    dashboard: "M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z",
+    tugas: "M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2",
+    monitoring: "M3 12h4l3-8 4 16 3-8h4",
+    workplan: "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h3M8 17h8",
+    bukti: "M21 11l-8.5 8.5a5 5 0 01-7-7L14 4a3.5 3.5 0 015 5l-8.5 8.5a2 2 0 01-3-3L15 7",
+    kinerja: "M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.700 6.600 19.600l1.100-6L3.200 9.400l6.100-.8z",
+    laporan: "M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7",
+    pegawai: "M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M18 15c2.500.6 4 2.600 4 6",
+    unit: "M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6",
+    pengaturan: "M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6",
+    bell: "M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4",
+    menu: "M4 6h16M4 12h16M4 18h16",
+    x: "M6 6l12 12M18 6L6 18",
+    plus: "M12 5v14M5 12h14",
+    out: "M10 4H4v16h6M15 8l5 4-5 4M20 12H9"
+  };
+  var Icon = ({ n, s = 18 }) => /* @__PURE__ */ React.createElement("svg", { width: s, height: s, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("path", { d: P[n] }));
+  var Badge = ({ tone = "mute", children }) => /* @__PURE__ */ React.createElement("span", { className: "badge " + tone }, children);
+  var TONE = { belum: "mute", proses: "info", verifikasi: "warn", selesai: "good", revisi: "serious", terlambat: "crit" };
+  var StatusBadge = ({ task: task2 }) => {
+    const s = effStatus(task2);
+    return /* @__PURE__ */ React.createElement(Badge, { tone: TONE[s] }, STATUS[s]);
+  };
+  var Prio = ({ p }) => /* @__PURE__ */ React.createElement("span", { className: "prio p-" + p.toLowerCase() }, p);
+  var CatBadge = ({ r }) => /* @__PURE__ */ React.createElement(Badge, { tone: r.score == null ? "mute" : r.score >= 85 ? "good" : r.score >= 70 ? "info" : r.score >= 55 ? "warn" : "crit" }, r.category);
+  var Card = ({ title, action, children, className = "" }) => /* @__PURE__ */ React.createElement("section", { className: "card " + className }, (title || action) && /* @__PURE__ */ React.createElement("header", { className: "card-h" }, /* @__PURE__ */ React.createElement("h2", null, title), /* @__PURE__ */ React.createElement("div", { className: "row" }, action)), children);
+  var Empty = ({ children }) => /* @__PURE__ */ React.createElement("div", { className: "empty" }, children);
+  var Bar = ({ value }) => /* @__PURE__ */ React.createElement("div", { className: "bar", role: "img", "aria-label": value + "%" }, /* @__PURE__ */ React.createElement("i", { style: { width: Math.min(100, value) + "%" } }));
+  function Table({ head, rows, empty = "Tidak ada data yang cocok." }) {
+    if (!rows.length) return /* @__PURE__ */ React.createElement(Empty, null, empty);
+    return /* @__PURE__ */ React.createElement("div", { className: "tbl-wrap" }, /* @__PURE__ */ React.createElement("table", { className: "tbl" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, head.map((h, i) => /* @__PURE__ */ React.createElement("th", { key: i }, h)))), /* @__PURE__ */ React.createElement("tbody", null, rows.map((r) => /* @__PURE__ */ React.createElement("tr", { key: r.key, onClick: r.onClick, className: r.onClick ? "click" : "" }, r.cells.map((c, i) => /* @__PURE__ */ React.createElement("td", { key: i, "data-label": head[i] }, c)))))));
+  }
+  function Modal({ title, onClose, children, wide }) {
+    const ref = React.useRef(null);
+    React.useEffect(() => {
+      const k = (e) => e.key === "Escape" && onClose();
+      window.addEventListener("keydown", k);
+      ref.current?.focus();
+      return () => window.removeEventListener("keydown", k);
+    }, []);
+    return /* @__PURE__ */ React.createElement("div", { className: "overlay", onMouseDown: (e) => e.target === e.currentTarget && onClose() }, /* @__PURE__ */ React.createElement("div", { className: "modal" + (wide ? " wide" : ""), role: "dialog", "aria-modal": "true", "aria-label": title, tabIndex: -1, ref }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, title), /* @__PURE__ */ React.createElement("button", { className: "icon-btn", onClick: onClose, "aria-label": "Tutup" }, /* @__PURE__ */ React.createElement(Icon, { n: "x" }))), /* @__PURE__ */ React.createElement("div", { className: "modal-b" }, children)));
+  }
+  var Field = ({ label, hint, full, children }) => /* @__PURE__ */ React.createElement("label", { className: "field" + (full ? " full" : "") }, /* @__PURE__ */ React.createElement("span", null, label), children, hint && /* @__PURE__ */ React.createElement("small", null, hint));
+  var Select = ({ value, onChange, options, all, ...p }) => /* @__PURE__ */ React.createElement("select", { value, onChange: (e) => onChange(e.target.value), ...p }, all !== void 0 && /* @__PURE__ */ React.createElement("option", { value: "" }, all), options.map((o) => {
+    const [v, l] = Array.isArray(o) ? o : [o, o];
+    return /* @__PURE__ */ React.createElement("option", { key: v, value: v }, l);
+  }));
+  function Form({ initial, fields, onSubmit, onCancel, submitLabel = "Simpan" }) {
+    const [v, set] = React.useState(initial);
+    const [err, setErr] = React.useState("");
+    const change = (k, val) => set((o) => ({ ...o, [k]: val }));
+    return /* @__PURE__ */ React.createElement("form", { className: "form", noValidate: true, onSubmit: (e) => {
+      e.preventDefault();
+      const m = onSubmit(v);
+      if (m) setErr(m);
+    } }, fields.map((f) => {
+      if (f.hidden?.(v)) return null;
+      const opts = typeof f.options === "function" ? f.options(v) : f.options;
+      const common = { id: "f-" + f.k, value: v[f.k] ?? "", onChange: (e) => change(f.k, e.target.value) };
+      if (f.type === "check") return /* @__PURE__ */ React.createElement("label", { key: f.k, className: "check full" }, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: !!v[f.k], onChange: (e) => change(f.k, e.target.checked) }), /* @__PURE__ */ React.createElement("span", null, f.label));
+      return /* @__PURE__ */ React.createElement(Field, { key: f.k, label: f.label, full: f.full || f.type === "area", hint: f.hint }, f.type === "select" ? /* @__PURE__ */ React.createElement(Select, { id: common.id, value: common.value, onChange: (x) => change(f.k, x), options: opts, all: f.all }) : f.type === "area" ? /* @__PURE__ */ React.createElement("textarea", { rows: "3", ...common }) : /* @__PURE__ */ React.createElement("input", { type: f.type || "text", ...common }));
+    }), err && /* @__PURE__ */ React.createElement("p", { className: "form-err full", role: "alert" }, err), /* @__PURE__ */ React.createElement("div", { className: "form-actions full" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: onCancel }, "Batal"), /* @__PURE__ */ React.createElement("button", { type: "submit", className: "btn" }, submitLabel)));
+  }
+  function Confirm({ title, message, label = "Hapus", onYes, onClose }) {
+    return /* @__PURE__ */ React.createElement(Modal, { title, onClose }, /* @__PURE__ */ React.createElement("p", null, message), /* @__PURE__ */ React.createElement("div", { className: "form-actions" }, /* @__PURE__ */ React.createElement("button", { className: "btn ghost", onClick: onClose }, "Batal"), /* @__PURE__ */ React.createElement("button", { className: "btn danger", onClick: () => {
+      onYes();
+      onClose();
+    } }, label)));
+  }
+
+  // src/data/repository.js
+  var KEY = "kopdes-workplan-v1";
+  var memFiles = /* @__PURE__ */ new Map();
+  var idbPromise;
+  var idb = () => idbPromise || (idbPromise = new Promise((res, rej) => {
+    const r = indexedDB.open("kopdes-files", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("files");
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  }));
+  var run = async (mode, fn) => {
+    const db = await idb();
+    return new Promise((res, rej) => {
+      const tx = db.transaction("files", mode), req = fn(tx.objectStore("files"));
+      tx.oncomplete = () => res(req.result);
+      tx.onerror = tx.onabort = () => rej(tx.error);
+    });
+  };
+  var repository = {
+    key: KEY, rev: 0, me: null, busy: 0, q: Promise.resolve(),
+    tok() { try { return localStorage.getItem(KEY + "-token"); } catch { return null; } },
+    setTok(t) { try { t ? localStorage.setItem(KEY + "-token", t) : localStorage.removeItem(KEY + "-token"); } catch {} },
+    async api(path, opt = {}) {
+      const h = { ...(opt.headers || {}) }, t = repository.tok();
+      if (t) h.Authorization = "Bearer " + t;
+      const r = await fetch("/api" + path, { ...opt, headers: h });
+      if (r.status === 401 && t) { repository.setTok(null); location.reload(); }
+      return r;
+    },
+    async publicInfo() { try { const r = await fetch("/api/public"); const j = await r.json(); return r.ok ? j : { fail: j.error || "Server belum siap." }; } catch { return { fail: "Server tidak dapat dihubungi." }; } },
+    async login(id, pin) {
+      try {
+        const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, pin }) });
+        const j = await r.json();
+        if (!r.ok) return { ok: false, error: j.error };
+        repository.setTok(j.token);
+        return { ok: true };
+      } catch { return { ok: false, error: "Server tidak dapat dihubungi." }; }
+    },
+    async load(sinceOnly) {
+      try {
+        const r = await repository.api("/db" + (sinceOnly ? "?since=" + repository.rev : ""));
+        if (!r.ok) return null;
+        const j = await r.json();
+        if (j.changed) repository.rev = j.rev;
+        return j;
+      } catch { return null; }
+    },
+    save(db) {
+      const run = async () => {
+        repository.busy++;
+        try {
+          const r = await repository.api("/db", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ db, rev: repository.rev }) });
+          const j = await r.json().catch(() => ({}));
+          if (r.ok) { repository.rev = j.rev; return { ok: true }; }
+          if (r.status === 409) { repository.rev = j.rev; return { ok: false, conflict: j.db }; }
+          return { ok: false, error: j.error };
+        } catch { return { ok: false, error: "Server tidak dapat dihubungi." }; }
+        finally { repository.busy--; }
+      };
+      return repository.q = repository.q.then(run, run);
+    },
+    async putFile(id, blob) {
+      try {
+        if (blob.size > 4 * 1048576) throw 0;
+        const r = await repository.api("/files?id=" + encodeURIComponent(id), { method: "PUT", headers: { "Content-Type": "application/octet-stream", "x-file-type": blob.type || "application/octet-stream" }, body: blob });
+        if (r.ok) return true;
+      } catch {}
+      memFiles.set(id, blob); return false;
+    },
+    async getFile(id) {
+      try { const r = await repository.api("/files?id=" + encodeURIComponent(id)); if (r.ok) return await r.blob(); } catch {}
+      return memFiles.get(id) || null;
+    },
+    async delFile(id) {
+      memFiles.delete(id);
+      try { await repository.api("/files?id=" + encodeURIComponent(id), { method: "DELETE" }); } catch {}
+    },
+    session: {
+      get() { return repository.me; },
+      set(id) { if (id) repository.me = id; else { repository.setTok(null); location.reload(); } }
+    }
+  };
+
+  // src/domain/performance.js
+  var DEFAULT_FORMULA = {
+    weights: { selesai: 30, waktu: 20, kualitas: 25, bukti: 15, disiplin: 10 },
+    revisionPenalty: 10,
+    reportEveryDays: 3,
+    noteOnlyEvidence: 50,
+    categories: [
+      { min: 85, label: "Sangat Baik" },
+      { min: 70, label: "Baik" },
+      { min: 55, label: "Cukup" },
+      { min: 0, label: "Perlu Pembinaan" }
+    ]
+  };
+  var COMPONENTS = {
+    selesai: ["Penyelesaian tugas", "Bobot tugas yang sudah diverifikasi selesai ÷ bobot seluruh tugas yang jatuh tempo."],
+    waktu: ["Ketepatan waktu", "Bobot tugas yang pertama kali diajukan sebelum atau pada deadline ÷ bobot seluruh tugas yang jatuh tempo."],
+    kualitas: ["Kualitas pekerjaan", "Rata-rata berbobot nilai atasan (1–5 dikali 20), dikurangi penalti untuk setiap revisi."],
+    bukti: ["Kelengkapan bukti", "Tugas yang diajukan dengan lampiran file bernilai 100. Hanya catatan hasil bernilai sebagian."],
+    disiplin: ["Disiplin pelaporan", "Jumlah catatan perkembangan dibanding jumlah yang diharapkan (satu per sekian hari kerja tugas)."]
+  };
+  var PERIODS = { bulan: "Bulan ini", lalu: "Bulan lalu", triwulan: "3 bulan berjalan", tahun: "Tahun ini" };
+  function periodRange(key) {
+    const t = today(), y = parse(t).getFullYear();
+    if (key === "bulan") return [monthStart(t), monthEnd(t)];
+    if (key === "lalu") return [monthStart(t, -1), monthEnd(t, -1)];
+    if (key === "tahun") return [`${y}-01-01`, `${y}-12-31`];
+    return [monthStart(t, -2), monthEnd(t)];
+  }
+  var categoryOf = (f, score) => score == null ? "Belum ada data" : [...f.categories].sort((a, b) => b.min - a.min).find((c) => score >= c.min)?.label || "-";
+  function performance(db, empId, from, to) {
+    const f = db.settings.formula, now2 = today();
+    const due = db.tasks.filter((t) => t.assigneeId === empId && t.deadline >= from && t.deadline <= to && (t.deadline < now2 || t.status === "selesai" || t.status === "verifikasi"));
+    const w = (t) => t.weight || 1;
+    const avg = (list, val) => list.length ? sum(list, (t) => w(t) * val(t)) / sum(list, w) : null;
+    const done = due.filter((t) => t.status === "selesai");
+    const sent = due.filter((t) => t.status === "selesai" || t.status === "verifikasi");
+    const parts = {
+      selesai: avg(due, (t) => t.status === "selesai" ? 100 : 0),
+      waktu: avg(due, (t) => t.firstSubmittedAt && localDay(t.firstSubmittedAt) <= t.deadline ? 100 : 0),
+      kualitas: avg(done, (t) => Math.max(0, t.quality * 20 - f.revisionPenalty * (t.revisions || 0))),
+      bukti: avg(sent, (t) => t.evidence.some((e) => e.kind !== "catatan") ? 100 : t.evidence.length ? f.noteOnlyEvidence : 0),
+      disiplin: avg(due, (t) => {
+        const end = t.firstSubmittedAt ? localDay(t.firstSubmittedAt) : t.deadline < now2 ? t.deadline : now2;
+        const expected = Math.max(1, Math.ceil((diffDays(t.startDate, end) + 1) / f.reportEveryDays));
+        const actual = t.log.filter((l) => l.by === empId && (l.type === "catatan" || l.type === "ajukan")).length;
+        return Math.min(1, actual / expected) * 100;
+      })
+    };
+    let total = 0, used = 0;
+    for (const k in parts) if (parts[k] != null) {
+      total += parts[k] * f.weights[k];
+      used += f.weights[k];
+    }
+    const score = due.length && used ? Math.round(total / used) : null;
+    return {
+      parts,
+      score,
+      category: categoryOf(f, score),
+      count: due.length,
+      done: done.length,
+      points: sum(done, w),
+      duePoints: sum(due, w)
+    };
+  }
+
+  // src/data/seed.js
+  var stamp = (day, h = 9) => {
+    const d = parse(day);
+    d.setHours(h, 15);
+    return new Date(Math.min(d.getTime(), Date.now() - 6e4)).toISOString();
+  };
+  function emptyDb(managerName = "Manajer Koperasi", pin = "1234") {
+    return {
+      version: 1,
+      meta: { isSample: false, taskSeq: 0, empSeq: 1 },
+      settings: { koperasi: "Koperasi Desa/Kelurahan Merah Putih", dueSoonDays: 3, formula: structuredClone(DEFAULT_FORMULA) },
+      units: [],
+      employees: [{ id: "KDMP-001", name: managerName, position: "Manajer Koperasi", unitId: "", phone: "", status: "Tetap", joined: today(), isManager: true, pin }],
+      workplans: [],
+      tasks: [],
+      reviews: []
+    };
+  }
+  function sampleDb() {
+    const T = today(), D = (n) => addDays(T, n);
+    const db = emptyDb();
+    db.meta = { isSample: true, taskSeq: 0, empSeq: 11 };
+    db.settings.koperasi = "Koperasi Merah Putih Desa Contoh";
+    db.units = [
+      { id: "u-sem", name: "Gerai Sembako", desc: "Penjualan kebutuhan pokok anggota dan warga", headId: "KDMP-002", canAssign: true },
+      { id: "u-sp", name: "Unit Simpan Pinjam", desc: "Simpanan anggota dan pinjaman produktif", headId: "KDMP-005", canAssign: true },
+      { id: "u-dag", name: "Unit Perdagangan", desc: "Pemasaran dan distribusi hasil usaha", headId: "KDMP-007", canAssign: false },
+      { id: "u-tani", name: "Unit Pertanian", desc: "Sarana produksi dan penampungan panen", headId: "KDMP-009", canAssign: true }
+    ];
+    const E = (n, name, position, unitId, status, join) => ({ id: "KDMP-" + pad(n, 3), name, position, unitId, phone: "0800-0000-" + pad(n, 4), status, joined: join, isManager: n === 1, pin: "1234" });
+    db.employees = [
+      E(1, "Ratna Wulandari", "Manajer Koperasi", "", "Tetap", "2025-08-04"),
+      E(2, "Budi Santoso", "Kepala Gerai", "u-sem", "Tetap", "2025-08-11"),
+      E(3, "Siti Aminah", "Kasir", "u-sem", "Kontrak", "2025-09-01"),
+      E(4, "Dedi Kurniawan", "Staf Gudang", "u-sem", "Kontrak", "2025-10-06"),
+      E(5, "Nur Hidayah", "Kepala Simpan Pinjam", "u-sp", "Tetap", "2025-08-11"),
+      E(6, "Agus Prasetyo", "Petugas Lapangan", "u-sp", "Kontrak", "2025-11-03"),
+      E(7, "Yohanes Siregar", "Kepala Perdagangan", "u-dag", "Tetap", "2025-09-15"),
+      E(8, "Maya Lestari", "Staf Pemasaran", "u-dag", "Paruh Waktu", "2026-02-02"),
+      E(9, "Wayan Sudarma", "Kepala Pertanian", "u-tani", "Tetap", "2025-09-15"),
+      E(10, "Rizki Ramadhan", "Petugas Pertanian", "u-tani", "Kontrak", "2026-03-02"),
+      E(11, "Fitri Handayani", "Staf Administrasi", "u-sp", "Magang", "2026-07-01")
+    ];
+    const rows = [
+      ["Stok opname gudang sembako", "u-sem", 4, "Tinggi", 4, -40, -33, "selesai", 5, 0, 1, 3],
+      ["Rekap penjualan kasir mingguan", "u-sem", 3, "Sedang", 2, -24, -18, "selesai", 4, 0, 1, 2],
+      ["Pendataan pemasok beras lokal", "u-sem", 2, "Sedang", 3, -30, -20, "selesai", 4, 1, 1, 3],
+      ["Penataan ulang rak kebutuhan pokok", "u-sem", 4, "Rendah", 2, -15, -9, "selesai", 3, 0, 0, 1],
+      ["Cek tanggal kedaluwarsa barang", "u-sem", 4, "Tinggi", 3, -8, -2, "proses", 0, 0, 0, 1],
+      ["Tutup kas harian dan setoran", "u-sem", 3, "Mendesak", 3, -1, 0, "proses", 0, 0, 0, 1],
+      ["Daftar harga jual bulan depan", "u-sem", 3, "Sedang", 2, -5, 6, "belum", 0, 0, 0, 0],
+      ["Verifikasi berkas pengajuan pinjaman", "u-sp", 6, "Tinggi", 4, -12, -4, "selesai", 5, 0, 1, 3],
+      ["Penagihan angsuran jatuh tempo", "u-sp", 6, "Mendesak", 5, -10, -1, "proses", 0, 0, 0, 2],
+      ["Rekonsiliasi buku simpanan anggota", "u-sp", 11, "Tinggi", 4, -9, 2, "verifikasi", 0, 0, 1, 3],
+      ["Pemutakhiran data anggota baru", "u-sp", 11, "Sedang", 2, -35, -25, "selesai", 4, 0, 1, 3],
+      ["Laporan portofolio pinjaman", "u-sp", 5, "Tinggi", 4, -7, 3, "proses", 0, 0, 0, 2],
+      ["Sosialisasi simpanan sukarela di RW", "u-sp", 6, "Rendah", 2, 1, 12, "belum", 0, 0, 0, 0],
+      ["Survei harga komoditas pasar", "u-dag", 8, "Sedang", 2, -20, -14, "selesai", 4, 0, 1, 2],
+      ["Katalog produk UMKM anggota", "u-dag", 8, "Sedang", 3, -14, 2, "revisi", 0, 1, 1, 2],
+      ["Penjajakan kerja sama distributor pupuk", "u-dag", 7, "Tinggi", 5, -25, -6, "selesai", 4, 0, 1, 5],
+      ["Jadwal pengiriman pesanan anggota", "u-dag", 8, "Tinggi", 3, -4, 1, "belum", 0, 0, 0, 0],
+      ["Rencana bazar akhir tahun", "u-dag", 7, "Sedang", 3, -6, 9, "proses", 0, 0, 0, 1],
+      ["Pendataan lahan dan jadwal tanam anggota", "u-tani", 10, "Tinggi", 4, -28, -16, "selesai", 3, 1, 1, 3],
+      ["Distribusi benih padi tahap pertama", "u-tani", 10, "Mendesak", 5, -13, -7, "selesai", 5, 0, 1, 3],
+      ["Inventaris alat pertanian", "u-tani", 10, "Rendah", 2, -10, -5, "verifikasi", 0, 0, 1, 2],
+      ["Estimasi volume panen musim ini", "u-tani", 9, "Sedang", 3, -5, 8, "proses", 0, 0, 0, 2],
+      ["Pengecekan gudang penampungan gabah", "u-tani", 10, "Tinggi", 3, -3, -1, "belum", 0, 0, 0, 0],
+      ["Susun jadwal piket gerai", "u-sem", 2, "Rendah", 1, -2, 5, "verifikasi", 0, 0, 0, 1]
+    ];
+    const notes = ["Sudah mulai, data awal terkumpul.", "Progres sekitar separuh, tidak ada kendala berarti.", "Menunggu konfirmasi dari pihak terkait.", "Tahap akhir, sedang dirapikan.", "Hasil dicek ulang sebelum diajukan."];
+    const wpOf = { "u-sem": "wp-3", "u-sp": "wp-4", "u-dag": "wp-5", "u-tani": "wp-6" };
+    db.tasks = rows.map(([title, unitId, pj, priority, weight, s, d, state, quality, revisions, file, n], i) => {
+      const assigneeId = "KDMP-" + pad(pj, 3), startDate = D(s), deadline = D(d);
+      const id = "task-" + (i + 1), by = "KDMP-001";
+      const log2 = [{ at: stamp(startDate, 8), by, type: "status", text: "Tugas dibuat dan dibagikan." }];
+      for (let k = 0; k < n; k++) log2.push({ at: stamp(addDays(startDate, Math.min(k * 2, Math.max(0, -s))), 11 + k % 5), by: assigneeId, type: "catatan", text: notes[k % notes.length] });
+      const evidence = [];
+      let firstSubmittedAt = null, completedAt = null;
+      const sentDay = D(Math.min(0, d - (i % 3 === 2 ? -1 : 1)));
+      if (["selesai", "verifikasi", "revisi"].includes(state)) {
+        firstSubmittedAt = stamp(sentDay, 15);
+        evidence.push({ id: id + "-n", kind: "catatan", name: "Catatan hasil pekerjaan", text: `Pekerjaan "${title}" telah dilaksanakan. (Contoh)`, by: assigneeId, at: firstSubmittedAt });
+        if (file) {
+          const content = `DOKUMEN CONTOH
+Tugas,${title}
+Status,Dilaksanakan
+`;
+          evidence.push({ id: id + "-f", kind: "spreadsheet", name: `laporan-${i + 1}-contoh.csv`, size: content.length, content, by: assigneeId, at: firstSubmittedAt });
+        }
+        log2.push({ at: firstSubmittedAt, by: assigneeId, type: "ajukan", text: "Mengajukan penyelesaian tugas." });
+      }
+      if (state === "selesai") {
+        completedAt = stamp(addDays(sentDay, 1), 10);
+        log2.push({ at: completedAt, by, type: "verifikasi", text: `Disetujui dengan nilai kualitas ${quality}/5.` });
+      }
+      if (state === "revisi") log2.push({ at: stamp(addDays(sentDay, 1), 10), by, type: "arahan", text: "Lengkapi foto produk dan harga sebelum diajukan lagi." });
+      if (title.startsWith("Penagihan")) log2.push({ at: stamp(D(-1), 16), by, type: "arahan", text: "Prioritaskan anggota yang menunggak lebih dari satu bulan." });
+      return {
+        id,
+        no: `TGS-${parse(T).getFullYear()}-${pad(i + 1, 4)}`,
+        title,
+        desc: `${title} sesuai prosedur unit. Laporkan perkembangan secara berkala. (Data contoh)`,
+        unitId,
+        createdBy: by,
+        assigneeId,
+        priority,
+        weight,
+        startDate,
+        deadline,
+        status: state,
+        notes: "",
+        workplanId: wpOf[unitId],
+        quality: quality || null,
+        revisions,
+        firstSubmittedAt,
+        submittedAt: firstSubmittedAt,
+        completedAt,
+        verifiedBy: completedAt ? by : null,
+        precheck: null,
+        evidence,
+        log: log2
+      };
+    });
+    db.meta.taskSeq = db.tasks.length;
+    const y = parse(T).getFullYear();
+    const P2 = (id, level, name, unitId, ownerId, goal, indicator, target, actual, unit, start, end, status, parentId = "") => ({ id, level, name, unitId, ownerId, goal, indicator, target, actual, unit, start, end, status, parentId });
+    db.workplans = [
+      P2("wp-1", "Tahunan", "Penguatan usaha dan keanggotaan koperasi", "", "KDMP-001", "Menumbuhkan usaha koperasi yang sehat", "Jumlah anggota aktif", 300, 214, "anggota", `${y}-01-01`, `${y}-12-31`, "Berjalan"),
+      P2("wp-2", "Bulanan", "Tertib administrasi dan laporan bulanan", "", "KDMP-001", "Semua unit melapor tepat waktu", "Unit yang menyerahkan laporan", 4, 2, "unit", monthStart(T), monthEnd(T), "Berjalan", "wp-1"),
+      P2("wp-3", "Bulanan", "Ketersediaan sembako anggota", "u-sem", "KDMP-002", "Tidak ada barang pokok yang kosong", "Ketersediaan 20 barang pokok", 100, 85, "%", monthStart(T), monthEnd(T), "Berjalan", "wp-1"),
+      P2("wp-4", "Bulanan", "Kelancaran angsuran pinjaman", "u-sp", "KDMP-005", "Menekan tunggakan", "Angsuran tertagih tepat waktu", 95, 78, "%", monthStart(T), monthEnd(T), "Berjalan", "wp-1"),
+      P2("wp-5", "Bulanan", "Perluasan pasar produk anggota", "u-dag", "KDMP-007", "Menambah saluran penjualan", "Mitra penjualan baru", 3, 1, "mitra", monthStart(T), monthEnd(T), "Berjalan", "wp-1"),
+      P2("wp-6", "Bulanan", "Dukungan musim tanam", "u-tani", "KDMP-009", "Anggota tani mendapat sarana tepat waktu", "Luas lahan terlayani", 40, 40, "hektare", monthStart(T), monthEnd(T), "Tercapai", "wp-1"),
+      P2("wp-7", "Mingguan", "Stok opname dan kontrol kedaluwarsa", "u-sem", "KDMP-004", "Stok fisik cocok dengan catatan", "Rak yang sudah diperiksa", 12, 5, "rak", weekStart(T), addDays(weekStart(T), 6), "Berjalan", "wp-3"),
+      P2("wp-8", "Harian", "Pelayanan dan tutup kas gerai", "u-sem", "KDMP-003", "Kas harian seimbang", "Selisih kas nol", 1, 0, "laporan", T, T, "Belum mulai", "wp-3")
+    ];
+    db.reviews = [{ id: "rv-1", empId: "KDMP-010", by: "KDMP-001", at: stamp(D(-6)), note: "Distribusi benih tepat waktu. Tingkatkan kerapian catatan pendataan lahan.", score: null }];
+    return db;
+  }
+
+  // src/data/actions.js
+  var fail = (m) => {
+    throw new Error(m);
+  };
+  var need = (cond, m = "Anda tidak berwenang melakukan tindakan ini.") => cond || fail(m);
+  var text = (v, label, min = 1) => {
+    const s = String(v || "").trim();
+    need(s.length >= min, `${label} wajib diisi${min > 1 ? ` (minimal ${min} karakter)` : ""}.`);
+    return s;
+  };
+  var now = () => (/* @__PURE__ */ new Date()).toISOString();
+  var task = (db, id) => db.tasks.find((t) => t.id === id) || fail("Tugas tidak ditemukan.");
+  var log = (t, a, type, msg) => t.log.push({ at: now(), by: a.user.id, type, text: msg });
+  var actions = {
+    saveTask(db, a, v) {
+      const old = v.id ? task(db, v.id) : null;
+      need(old ? a.canEditTask(old) : a.canCreateTask);
+      need(a.assignUnits.includes(v.unitId), "Pilih unit yang berada dalam kewenangan Anda.");
+      const who = emp(db, v.assigneeId);
+      need(who && !who.isManager && who.unitId === v.unitId && who.status !== "Nonaktif", "Penanggung jawab harus pegawai aktif di unit tersebut.");
+      const data = {
+        title: text(v.title, "Judul tugas", 5),
+        desc: text(v.desc, "Deskripsi pekerjaan", 10),
+        unitId: v.unitId,
+        assigneeId: v.assigneeId,
+        priority: v.priority,
+        weight: Number(v.weight),
+        startDate: v.startDate,
+        deadline: v.deadline,
+        notes: String(v.notes || "").trim(),
+        workplanId: v.workplanId || ""
+      };
+      need(data.startDate && data.deadline, "Tanggal mulai dan deadline wajib diisi.");
+      need(data.deadline >= data.startDate, "Deadline tidak boleh sebelum tanggal mulai.");
+      need(data.weight >= 1 && data.weight <= 5, "Bobot harus 1 sampai 5.");
+      if (old) {
+        if (old.assigneeId !== data.assigneeId) {
+          Object.assign(old, { status: "belum", firstSubmittedAt: null, submittedAt: null, precheck: null, revisions: 0 });
+        }
+        Object.assign(old, data);
+        log(old, a, "status", "Data tugas diperbarui.");
+        return old.id;
+      }
+      db.meta.taskSeq += 1;
+      const t = {
+        id: uid("task"),
+        no: `TGS-${parse(today()).getFullYear()}-${pad(db.meta.taskSeq, 4)}`,
+        ...data,
+        createdBy: a.user.id,
+        status: "belum",
+        quality: null,
+        revisions: 0,
+        firstSubmittedAt: null,
+        submittedAt: null,
+        completedAt: null,
+        verifiedBy: null,
+        precheck: null,
+        evidence: [],
+        log: []
+      };
+      log(t, a, "status", "Tugas dibuat dan dibagikan.");
+      db.tasks.push(t);
+      return t.id;
+    },
+    deleteTask(db, a, { id }) {
+      need(a.canDeleteTask(task(db, id)));
+      db.tasks = db.tasks.filter((t) => t.id !== id);
+    },
+    start(db, a, { id }) {
+      const t = task(db, id);
+      need(a.canWork(t) && t.status !== "proses");
+      t.status = "proses";
+      log(t, a, "status", "Mulai mengerjakan.");
+    },
+    addNote(db, a, { id, note }) {
+      const t = task(db, id), own = a.canWork(t);
+      need(own || a.canDirect(t));
+      log(t, a, own ? "catatan" : "arahan", text(note, own ? "Catatan" : "Arahan", 3));
+      if (own && t.status === "belum") t.status = "proses";
+    },
+    addEvidence(db, a, { id, item }) {
+      const t = task(db, id);
+      need(a.canWork(t));
+      t.evidence.push({ ...item, by: a.user.id, at: now() });
+      if (t.status === "belum") t.status = "proses";
+      log(t, a, "status", `Menambahkan bukti: ${item.name}.`);
+    },
+    removeEvidence(db, a, { id, evId }) {
+      const t = task(db, id);
+      need(a.canWork(t));
+      t.evidence = t.evidence.filter((e) => e.id !== evId);
+      log(t, a, "status", "Menghapus satu bukti.");
+    },
+    submit(db, a, { id, summary }) {
+      const t = task(db, id);
+      need(a.canWork(t));
+      const s = text(summary, "Ringkasan hasil", 10);
+      t.evidence.push({ id: uid("ev"), kind: "catatan", name: "Catatan hasil pekerjaan", text: s, by: a.user.id, at: now() });
+      Object.assign(t, { status: "verifikasi", submittedAt: now(), firstSubmittedAt: t.firstSubmittedAt || now(), precheck: null });
+      log(t, a, "ajukan", "Mengajukan penyelesaian tugas.");
+    },
+    precheck(db, a, { id, note }) {
+      const t = task(db, id);
+      need(a.canPrecheck(t));
+      t.precheck = { by: a.user.id, at: now(), note: String(note || "").trim() };
+      log(t, a, "verifikasi", "Bukti lolos pemeriksaan awal." + (t.precheck.note ? " " + t.precheck.note : ""));
+    },
+    approve(db, a, { id, quality, note }) {
+      const t = task(db, id);
+      need(a.canVerify(t));
+      need(quality >= 1 && quality <= 5, "Beri nilai kualitas 1 sampai 5.");
+      Object.assign(t, { status: "selesai", quality: Number(quality), completedAt: now(), verifiedBy: a.user.id });
+      log(t, a, "verifikasi", `Disetujui dengan nilai kualitas ${quality}/5.` + (note?.trim() ? " " + note.trim() : ""));
+    },
+    revise(db, a, { id, note }) {
+      const t = task(db, id);
+      need(a.canVerify(t) || a.canPrecheck(t));
+      const n = text(note, "Alasan revisi", 5);
+      Object.assign(t, { status: "revisi", revisions: (t.revisions || 0) + 1, precheck: null });
+      log(t, a, "arahan", "Minta revisi: " + n);
+    },
+    saveEmployee(db, a, v) {
+      need(a.isMgr);
+      const old = v.id ? emp(db, v.id) : null;
+      const data = {
+        name: text(v.name, "Nama lengkap", 3),
+        position: text(v.position, "Jabatan"),
+        unitId: v.unitId || "",
+        phone: String(v.phone || "").trim(),
+        status: v.status,
+        joined: v.joined,
+        pin: String(v.pin || "")
+      };
+      need(/^[0-9+\-\s]{8,18}$/.test(data.phone), "Nomor telepon harus 8–18 karakter angka.");
+      need(data.joined && data.joined <= today(), "Tanggal bergabung wajib diisi dan tidak boleh di masa depan.");
+      need(/^\d{4,6}$/.test(data.pin), "PIN harus 4–6 angka.");
+      need(old?.isManager || data.unitId, "Pilih unit kerja.");
+      need(!(old?.isManager && data.status === "Nonaktif"), "Akun manajer tidak boleh dinonaktifkan.");
+      if (old) {
+        const moved = old.unitId !== data.unitId;
+        if (moved || data.status === "Nonaktif") {
+          need(!db.tasks.some((t) => t.assigneeId === old.id && t.status !== "selesai"), "Pegawai masih punya tugas aktif. Alihkan tugasnya terlebih dahulu.");
+          db.units.forEach((u) => {
+            if (u.headId === old.id) u.headId = "";
+          });
+        }
+        Object.assign(old, data);
+        return old.id;
+      }
+      db.meta.empSeq += 1;
+      const id = "KDMP-" + pad(db.meta.empSeq, 3);
+      db.employees.push({ id, isManager: false, ...data });
+      return id;
+    },
+    deleteEmployee(db, a, { id }) {
+      need(a.isMgr);
+      need(!emp(db, id)?.isManager, "Akun manajer tidak dapat dihapus.");
+      need(
+        !db.tasks.some((t) => t.assigneeId === id || t.createdBy === id) && !db.workplans.some((p) => p.ownerId === id),
+        "Pegawai punya riwayat tugas atau rencana kerja. Ubah statusnya menjadi Nonaktif agar riwayat tetap utuh."
+      );
+      db.units.forEach((u) => {
+        if (u.headId === id) u.headId = "";
+      });
+      db.employees = db.employees.filter((e) => e.id !== id);
+      db.reviews = db.reviews.filter((r) => r.empId !== id);
+    },
+    saveUnit(db, a, v) {
+      need(a.isMgr);
+      const name = text(v.name, "Nama unit", 3);
+      need(!db.units.some((u) => u.id !== v.id && u.name.toLowerCase() === name.toLowerCase()), "Nama unit sudah dipakai.");
+      const id = v.id || uid("unit");
+      const head = v.headId ? emp(db, v.headId) : null;
+      if (head && head.unitId !== id) {
+        need(!db.tasks.some((t) => t.assigneeId === head.id && t.status !== "selesai"), "Calon kepala unit masih punya tugas aktif di unit lain.");
+      }
+      const data = { name, desc: String(v.desc || "").trim(), headId: v.headId || "", canAssign: !!v.canAssign };
+      if (head) {
+        db.units.forEach((u) => {
+          if (u.id !== id && u.headId === head.id) u.headId = "";
+        });
+        head.unitId = id;
+      }
+      const old = db.units.find((u) => u.id === id);
+      old ? Object.assign(old, data) : db.units.push({ id, ...data });
+    },
+    deleteUnit(db, a, { id }) {
+      need(a.isMgr);
+      need(
+        !db.employees.some((e) => e.unitId === id) && !db.tasks.some((t) => t.unitId === id) && !db.workplans.some((p) => p.unitId === id),
+        "Unit masih memiliki pegawai, tugas, atau rencana kerja. Pindahkan dahulu."
+      );
+      db.units = db.units.filter((u) => u.id !== id);
+    },
+    savePlan(db, a, v) {
+      const old = v.id ? db.workplans.find((p) => p.id === v.id) : null;
+      need(a.isMgr);
+      const data = {
+        level: v.level,
+        name: text(v.name, "Nama program", 5),
+        goal: text(v.goal, "Tujuan", 5),
+        indicator: text(v.indicator, "Indikator keberhasilan", 3),
+        target: Number(v.target),
+        actual: Number(v.actual || 0),
+        unit: text(v.unit, "Satuan"),
+        ownerId: text(v.ownerId, "Penanggung jawab"),
+        unitId: v.unitId || "",
+        start: v.start,
+        end: v.end,
+        status: v.status,
+        parentId: v.parentId || ""
+      };
+      need(data.target > 0, "Target harus lebih dari 0.");
+      need(data.actual >= 0, "Realisasi tidak boleh negatif.");
+      need(data.start && data.end && data.end >= data.start, "Jadwal tidak valid: tanggal akhir harus setelah tanggal mulai.");
+      old ? Object.assign(old, data) : db.workplans.push({ id: uid("wp"), ...data });
+    },
+    updateRealisasi(db, a, { id, actual, status }) {
+      const p = db.workplans.find((x) => x.id === id);
+      need(p && a.canUpdatePlan(p));
+      need(actual !== "" && Number(actual) >= 0, "Realisasi harus angka 0 atau lebih.");
+      p.actual = Number(actual);
+      p.status = status;
+    },
+    deletePlan(db, a, { id }) {
+      need(a.isMgr);
+      db.workplans = db.workplans.filter((p) => p.id !== id);
+      db.workplans.forEach((p) => {
+        if (p.parentId === id) p.parentId = "";
+      });
+      db.tasks.forEach((t) => {
+        if (t.workplanId === id) t.workplanId = "";
+      });
+    },
+    addReview(db, a, { empId, note, score, period }) {
+      need(a.isMgr && empId !== a.user.id);
+      db.reviews.unshift({ id: uid("rv"), empId, by: a.user.id, at: now(), note: text(note, "Catatan evaluasi", 10), score, period });
+    },
+    saveSettings(db, a, v) {
+      need(a.isMgr);
+      const f = v.formula;
+      const ws = Object.values(f.weights).map(Number);
+      need(ws.every((w) => w >= 0) && ws.reduce((s, w) => s + w, 0) === 100, "Total bobot penilaian harus tepat 100%.");
+      const mins = f.categories.map((c) => Number(c.min));
+      need(
+        mins.every((m, i) => m >= 0 && m <= 100 && (i === 0 || m < mins[i - 1])) && mins[mins.length - 1] === 0,
+        "Batas kategori harus menurun dari atas ke bawah dan kategori terakhir bernilai 0."
+      );
+      f.categories.forEach((c) => text(c.label, "Nama kategori"));
+      need(Number(f.reportEveryDays) >= 1, "Interval pelaporan minimal 1 hari.");
+      db.settings = {
+        koperasi: text(v.koperasi, "Nama koperasi", 5),
+        dueSoonDays: Math.max(0, Number(v.dueSoonDays)),
+        formula: {
+          weights: Object.fromEntries(Object.entries(f.weights).map(([k, w]) => [k, Number(w)])),
+          revisionPenalty: Math.max(0, Number(f.revisionPenalty)),
+          reportEveryDays: Number(f.reportEveryDays),
+          noteOnlyEvidence: Math.min(100, Math.max(0, Number(f.noteOnlyEvidence))),
+          categories: f.categories.map((c) => ({ min: Number(c.min), label: c.label.trim() }))
+        }
+      };
+    }
+  };
+  var runAction = (db, userId, name, payload) => {
+    const next = structuredClone(db);
+    const user = emp(next, userId);
+    need(user && user.status !== "Nonaktif", "Sesi tidak valid. Masuk kembali.");
+    const result = actions[name](next, access(next, user), payload);
+    return { db: next, result };
+  };
+
+  // src/ui/charts.jsx
+  function StackedBars({ rows, series, unit = "" }) {
+    const max = Math.max(1, ...rows.map((r) => series.reduce((s, x) => s + r[x.key], 0)));
+    return /* @__PURE__ */ React.createElement("div", { className: "chart" }, /* @__PURE__ */ React.createElement("div", { className: "legend" }, series.map((s) => /* @__PURE__ */ React.createElement("span", { key: s.key }, /* @__PURE__ */ React.createElement("i", { className: s.cls }), s.label))), rows.map((r) => {
+      const total = series.reduce((s, x) => s + r[x.key], 0);
+      return /* @__PURE__ */ React.createElement("div", { className: "chart-row", key: r.id }, /* @__PURE__ */ React.createElement("span", { className: "chart-label", title: r.label }, r.label), /* @__PURE__ */ React.createElement("div", { className: "track" }, series.map((s) => r[s.key] > 0 && /* @__PURE__ */ React.createElement("i", { key: s.key, className: s.cls, style: { width: r[s.key] / max * 100 + "%" }, title: `${r.label} · ${s.label}: ${r[s.key]} ${unit}` }))), /* @__PURE__ */ React.createElement("b", { className: "chart-val" }, r.value ?? total));
+    }));
+  }
+  function PercentBars({ rows }) {
+    return /* @__PURE__ */ React.createElement("div", { className: "chart" }, rows.map((r) => /* @__PURE__ */ React.createElement("div", { className: "chart-row", key: r.id, title: `${r.label}: ${r.value}% ${r.note || ""}` }, /* @__PURE__ */ React.createElement("span", { className: "chart-label" }, r.label), /* @__PURE__ */ React.createElement("div", { className: "track grid" }, /* @__PURE__ */ React.createElement("i", { className: "s-good", style: { width: r.value + "%" } })), /* @__PURE__ */ React.createElement("b", { className: "chart-val" }, r.value, "%"), r.note && /* @__PURE__ */ React.createElement("small", { className: "chart-note" }, r.note))));
+  }
+
+  // src/pages/Dashboard.jsx
+  function Dashboard() {
+    const { db, a, openTask, go } = useApp();
+    const count = (s) => a.tasks.filter((t) => effStatus(t) === s).length;
+    const done = count("selesai"), total = a.tasks.length;
+    const people = a.employees.filter((e) => isActive(e) && !e.isManager);
+    const staffCount = (a.isMgr ? db.employees : a.employees).filter(isActive).length;
+    const list = attention(db, a);
+    const kpi = [
+      ...a.role !== "pegawai" ? [["Pegawai aktif", staffCount, a.isMgr ? "pegawai" : null], ["Unit usaha", a.isMgr ? db.units.length : a.units.length, a.isMgr ? "unit" : null]] : [],
+      ["Tugas aktif", total - done, "tugas"],
+      ["Selesai", done, "tugas:selesai", "good"],
+      ["Dalam proses", count("proses"), "tugas:proses", "info"],
+      ["Belum dikerjakan", count("belum"), "tugas:belum"],
+      ["Terlambat", count("terlambat"), "tugas:terlambat", "crit"],
+      ["Menunggu verifikasi", count("verifikasi"), "tugas:verifikasi", "warn"],
+      ["Perlu revisi", count("revisi"), "tugas:revisi", "serious"]
+    ];
+    const byPerson = people.map((e) => {
+      const ts = a.tasks.filter((t) => t.assigneeId === e.id);
+      const pts = (f) => sum(ts.filter((t) => f(effStatus(t))), (t) => t.weight);
+      return { id: e.id, label: e.name, done: pts((s) => s === "selesai"), run: pts((s) => s !== "selesai" && s !== "terlambat"), late: pts((s) => s === "terlambat") };
+    }).sort((x, y) => y.done - x.done);
+    const byUnit = (a.isMgr ? db.units : db.units.filter((u) => a.units.includes(u.id))).map((u) => {
+      const ts = db.tasks.filter((t) => t.unitId === u.id);
+      const d = ts.filter((t) => t.status === "selesai").length, late = ts.filter((t) => effStatus(t) === "terlambat").length;
+      return { id: u.id, label: u.name, value: pct(d, ts.length), note: `${d} dari ${ts.length} tugas selesai · ${late} terlambat` };
+    });
+    const [from, to] = periodRange("triwulan");
+    const mine = a.role === "pegawai" ? performance(db, a.user.id, from, to) : null;
+    return /* @__PURE__ */ React.createElement("div", { className: "stack" }, /* @__PURE__ */ React.createElement("div", { className: "summary" }, /* @__PURE__ */ React.createElement("div", { className: "hero" }, /* @__PURE__ */ React.createElement("span", null, a.isMgr ? "Penyelesaian pekerjaan koperasi" : a.role === "kepala" ? "Penyelesaian pekerjaan unit" : "Penyelesaian tugas saya"), /* @__PURE__ */ React.createElement("strong", null, pct(done, total), "%"), /* @__PURE__ */ React.createElement(Bar, { value: pct(done, total) }), /* @__PURE__ */ React.createElement("small", null, done, " dari ", total, " tugas sudah diverifikasi selesai"), mine && /* @__PURE__ */ React.createElement("small", null, "Skor kinerja 3 bulan: ", /* @__PURE__ */ React.createElement("b", null, mine.score ?? "-"), " (", mine.category, ")")), /* @__PURE__ */ React.createElement("div", { className: "kpis" }, kpi.map(([label, val, to_, tone]) => /* @__PURE__ */ React.createElement("button", { key: label, className: "kpi " + (val ? tone || "" : ""), disabled: !to_, onClick: () => go(to_) }, /* @__PURE__ */ React.createElement("strong", null, val), /* @__PURE__ */ React.createElement("span", null, label))))), /* @__PURE__ */ React.createElement(Card, { title: "Segera ditindaklanjuti", action: /* @__PURE__ */ React.createElement(Badge, { tone: list.length ? "crit" : "good" }, list.length, " item") }, !list.length ? /* @__PURE__ */ React.createElement(Empty, null, "Tidak ada pekerjaan yang mendesak saat ini.") : /* @__PURE__ */ React.createElement("ul", { className: "follow" }, list.slice(0, 8).map(({ t, level, text: text2 }) => /* @__PURE__ */ React.createElement("li", { key: t.id }, /* @__PURE__ */ React.createElement("button", { onClick: () => openTask(t.id) }, /* @__PURE__ */ React.createElement(Badge, { tone: level }, text2), /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", null, t.title), /* @__PURE__ */ React.createElement("small", null, t.no, " · ", empName(db, t.assigneeId), " · ", unitName(db, t.unitId), " · ", fmtDate(t.deadline))), /* @__PURE__ */ React.createElement(Prio, { p: t.priority }))))), list.length > 8 && /* @__PURE__ */ React.createElement("button", { className: "btn ghost", onClick: () => go(a.role === "pegawai" ? "tugas" : "monitoring") }, "Lihat semua ", list.length, " item")), a.role !== "pegawai" && /* @__PURE__ */ React.createElement("div", { className: "grid2" }, /* @__PURE__ */ React.createElement(Card, { title: "Produktivitas pegawai" }, /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Total poin bobot tugas per pegawai. Tugas berbobot besar bernilai lebih tinggi."), /* @__PURE__ */ React.createElement(StackedBars, { unit: "poin", rows: byPerson, series: [{ key: "done", label: "Selesai", cls: "s-good" }, { key: "run", label: "Berjalan", cls: "s-info" }, { key: "late", label: "Terlambat", cls: "s-crit" }] })), /* @__PURE__ */ React.createElement(Card, { title: "Kinerja unit usaha" }, /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Persentase tugas yang sudah diverifikasi selesai."), byUnit.length ? /* @__PURE__ */ React.createElement(PercentBars, { rows: byUnit }) : /* @__PURE__ */ React.createElement(Empty, null, "Belum ada unit. Tambahkan di menu Unit Usaha."))));
+  }
+
+  // src/pages/Tasks.jsx
+  function Tasks({ initialStatus }) {
+    const { db, a, openTask, editTask, dispatch, notify } = useApp();
+    const [view, setView] = React.useState("tabel");
+    const [q, setQ] = React.useState("");
+    const [f, setF] = React.useState({ status: initialStatus || "", prio: "", unit: "", who: "" });
+    React.useEffect(() => setF((x) => ({ ...x, status: initialStatus || "" })), [initialStatus]);
+    const set = (k) => (v) => setF((x) => ({ ...x, [k]: v }));
+    const list = a.tasks.filter(
+      (t) => (!f.status || effStatus(t) === f.status) && (!f.prio || t.priority === f.prio) && (!f.unit || t.unitId === f.unit) && (!f.who || t.assigneeId === f.who) && (!q || `${t.no} ${t.title} ${t.desc} ${empName(db, t.assigneeId)}`.toLowerCase().includes(q.toLowerCase()))
+    ).sort((x, y) => x.deadline.localeCompare(y.deadline));
+    return /* @__PURE__ */ React.createElement("div", { className: "stack" }, /* @__PURE__ */ React.createElement("div", { className: "toolbar" }, /* @__PURE__ */ React.createElement("div", { className: "seg", role: "tablist" }, ["tabel", "kanban", "kalender"].map((v) => /* @__PURE__ */ React.createElement("button", { key: v, role: "tab", "aria-selected": view === v, onClick: () => setView(v) }, v[0].toUpperCase() + v.slice(1)))), a.canCreateTask && /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: () => editTask({}) }, /* @__PURE__ */ React.createElement(Icon, { n: "plus", s: 16 }), "Tugas baru")), /* @__PURE__ */ React.createElement("div", { className: "filters" }, /* @__PURE__ */ React.createElement("input", { type: "search", id: "q-task", placeholder: "Cari nomor, judul, atau nama", value: q, onChange: (e) => setQ(e.target.value) }), /* @__PURE__ */ React.createElement(Select, { "aria-label": "Status", value: f.status, onChange: set("status"), all: "Semua status", options: Object.entries(STATUS) }), /* @__PURE__ */ React.createElement(Select, { "aria-label": "Prioritas", value: f.prio, onChange: set("prio"), all: "Semua prioritas", options: PRIORITAS }), a.role !== "pegawai" && /* @__PURE__ */ React.createElement(Select, { "aria-label": "Unit", value: f.unit, onChange: set("unit"), all: "Semua unit", options: a.unitList.map((u) => [u.id, u.name]) }), a.role !== "pegawai" && /* @__PURE__ */ React.createElement(Select, { "aria-label": "Pegawai", value: f.who, onChange: set("who"), all: "Semua pegawai", options: a.employees.filter((e) => !e.isManager).map((e) => [e.id, e.name]) })), view === "tabel" && /* @__PURE__ */ React.createElement(Card, null, /* @__PURE__ */ React.createElement(
+      Table,
+      {
+        head: ["Nomor", "Judul tugas", "Penanggung jawab", "Prioritas", "Deadline", "Status"],
+        rows: list.map((t) => ({ key: t.id, onClick: () => openTask(t.id), cells: [
+          /* @__PURE__ */ React.createElement("button", { className: "link mono", onClick: (e) => {
+            e.stopPropagation();
+            openTask(t.id);
+          } }, t.no),
+          /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, t.title), /* @__PURE__ */ React.createElement("small", { className: "block" }, unitName(db, t.unitId), " · bobot ", t.weight)),
+          empName(db, t.assigneeId),
+          /* @__PURE__ */ React.createElement(Prio, { p: t.priority }),
+          fmtDate(t.deadline),
+          /* @__PURE__ */ React.createElement(StatusBadge, { task: t })
+        ] }))
+      }
+    )), view === "kanban" && /* @__PURE__ */ React.createElement(Kanban, { list }), view === "kalender" && /* @__PURE__ */ React.createElement(Calendar, { list }));
+  }
+  function Kanban({ list }) {
+    const { db, a, openTask, dispatch, notify } = useApp();
+    const cols = ["belum", "proses", "revisi", "terlambat", "verifikasi", "selesai"];
+    const drop = (e, col) => {
+      e.preventDefault();
+      const t = list.find((x) => x.id === e.dataTransfer.getData("text"));
+      if (!t || effStatus(t) === col) return;
+      if (col === "proses" && a.canWork(t) && t.status !== "proses") return dispatch("start", { id: t.id }, "Tugas dimulai");
+      if (col === "verifikasi" && a.canWork(t)) return openTask(t.id);
+      if (col === "selesai" && a.canVerify(t)) return openTask(t.id);
+      notify(col === "selesai" ? "Tugas hanya bisa selesai setelah diajukan dan diverifikasi atasan." : "Perpindahan ini tidak diizinkan.", true);
+    };
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Ketuk kartu untuk membuka. Di komputer, kartu juga bisa diseret ke Dalam proses atau Menunggu verifikasi."), /* @__PURE__ */ React.createElement("div", { className: "kanban" }, cols.map((c) => {
+      const items = list.filter((t) => effStatus(t) === c);
+      return /* @__PURE__ */ React.createElement("div", { className: "col", key: c, onDragOver: (e) => e.preventDefault(), onDrop: (e) => drop(e, c) }, /* @__PURE__ */ React.createElement("h3", null, STATUS[c], /* @__PURE__ */ React.createElement("span", null, items.length)), items.map((t) => /* @__PURE__ */ React.createElement("button", { key: t.id, className: "kcard", draggable: true, onDragStart: (e) => e.dataTransfer.setData("text", t.id), onClick: () => openTask(t.id) }, /* @__PURE__ */ React.createElement("small", { className: "mono" }, t.no), /* @__PURE__ */ React.createElement("b", null, t.title), /* @__PURE__ */ React.createElement("small", null, empName(db, t.assigneeId)), /* @__PURE__ */ React.createElement("span", { className: "row between" }, /* @__PURE__ */ React.createElement(Prio, { p: t.priority }), /* @__PURE__ */ React.createElement("small", null, fmtDate(t.deadline))))), !items.length && /* @__PURE__ */ React.createElement("p", { className: "muted center" }, "Kosong"));
+    })));
+  }
+  function Calendar({ list }) {
+    const { openTask } = useApp();
+    const [month, setMonth] = React.useState(monthStart(today()));
+    const end = monthEnd(month), days = [];
+    for (let d = weekStart(month); d <= end || days.length % 7; d = addDays(d, 1)) days.push(d);
+    const inMonth = list.filter((t) => t.deadline >= month && t.deadline <= end);
+    return /* @__PURE__ */ React.createElement(Card, { title: `${BULAN[parse(month).getMonth()]} ${parse(month).getFullYear()}`, action: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: () => setMonth(monthStart(month, -1)), "aria-label": "Bulan sebelumnya" }, "‹"), /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: () => setMonth(monthStart(today())) }, "Hari ini"), /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: () => setMonth(monthStart(month, 1)), "aria-label": "Bulan berikutnya" }, "›")) }, /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Tugas ditampilkan pada tanggal deadline."), /* @__PURE__ */ React.createElement("div", { className: "cal" }, ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((d) => /* @__PURE__ */ React.createElement("div", { className: "cal-h", key: d }, d)), days.map((d) => {
+      const items = inMonth.filter((t) => t.deadline === d);
+      return /* @__PURE__ */ React.createElement("div", { key: d, className: "cal-d" + (d < month || d > end ? " off" : "") + (d === today() ? " today" : "") }, /* @__PURE__ */ React.createElement("span", null, parse(d).getDate()), items.map((t) => /* @__PURE__ */ React.createElement("button", { key: t.id, className: "chip " + effStatus(t), onClick: () => openTask(t.id), title: `${t.title} (${STATUS[effStatus(t)]})` }, t.title)));
+    })), /* @__PURE__ */ React.createElement("div", { className: "agenda" }, inMonth.length ? inMonth.map((t) => /* @__PURE__ */ React.createElement("button", { key: t.id, onClick: () => openTask(t.id) }, /* @__PURE__ */ React.createElement("b", null, fmtDate(t.deadline)), /* @__PURE__ */ React.createElement("span", null, t.title), /* @__PURE__ */ React.createElement(StatusBadge, { task: t }))) : /* @__PURE__ */ React.createElement(Empty, null, "Tidak ada deadline bulan ini.")));
+  }
+
+  // src/lib/export.js
+  var inClaude = typeof window !== "undefined" && !!window.claude?.use;
+  var dl = inClaude ? window.claude.use("downloads") : null;
+  async function saveFile(filename, data, notify) {
+    try {
+      if (inClaude) {
+        const d = await dl;
+        if (!d) return notify("Unduhan tidak tersedia di tampilan ini. Buka lewat akun Claude pemilik atau gunakan versi file HTML.", true);
+        await d.save({ filename, data });
+      } else {
+        const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data]));
+        const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4e3);
+      }
+      notify("File disiapkan: " + filename);
+    } catch (e) {
+      if (e?.code !== "declined") notify("Gagal menyimpan file: " + (e?.message || e?.code || "tidak diketahui"), true);
+    }
+  }
+  function toExcel(report, filename, notify) {
+    if (!window.XLSX) return notify("Pustaka Excel belum termuat. Periksa koneksi internet lalu muat ulang.", true);
+    const X = window.XLSX, wb = X.utils.book_new();
+    report.sections.forEach((s) => {
+      const top = [[report.title], [report.subtitle], ...report.sample ? [["DATA CONTOH - bukan data koperasi sebenarnya"]] : [], []];
+      const ws = X.utils.aoa_to_sheet([...top, s.head, ...s.rows]);
+      ws["!cols"] = s.head.map((h, i) => ({ wch: Math.min(48, Math.max(h.length, ...s.rows.map((r) => String(r[i] ?? "").length)) + 2) }));
+      X.utils.book_append_sheet(wb, ws, s.name.slice(0, 31));
+    });
+    return saveFile(filename, new Blob([X.write(wb, { type: "array", bookType: "xlsx" })]), notify);
+  }
+  function toPDF(report, filename, notify) {
+    if (!window.jspdf) return notify("Pustaka PDF belum termuat. Periksa koneksi internet lalu muat ulang.", true);
+    const doc = new window.jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+    if (typeof doc.autoTable !== "function") return notify("Pustaka tabel PDF belum termuat. Muat ulang halaman.", true);
+    doc.setFontSize(15);
+    doc.text(report.title, 14, 15);
+    doc.setFontSize(10);
+    doc.text(report.subtitle, 14, 21);
+    let y = 27;
+    if (report.sample) {
+      doc.setTextColor(180, 40, 40);
+      doc.text("DATA CONTOH - bukan data koperasi sebenarnya", 14, y);
+      doc.setTextColor(0);
+      y += 6;
+    }
+    for (const s of report.sections) {
+      if (y > 180) {
+        doc.addPage();
+        y = 15;
+      }
+      doc.setFontSize(11);
+      doc.text(s.name, 14, y + 2);
+      doc.autoTable({
+        startY: y + 5,
+        head: [s.head],
+        body: s.rows.length ? s.rows : [[{ content: "Tidak ada data", colSpan: s.head.length }]],
+        styles: { fontSize: 8, cellPadding: 1.8 },
+        headStyles: { fillColor: [18, 70, 49] },
+        margin: { left: 14, right: 14 }
+      });
+      y = doc.lastAutoTable.finalY + 8;
+    }
+    const n = doc.getNumberOfPages();
+    for (let i = 1; i <= n; i++) {
+      doc.setPage(i);
+      doc.setFontSize(8);
+      doc.text(`KOPDES WORKPLAN  |  Halaman ${i} dari ${n}`, 14, 204);
+    }
+    return saveFile(filename, doc.output("blob"), notify);
+  }
+
+  // src/pages/TaskModals.jsx
+  function TaskForm({ task: task2, onClose }) {
+    const { db, a, dispatch, openTask } = useApp();
+    const initial = task2.id ? task2 : { unitId: a.assignUnits[0] || "", assigneeId: "", priority: "Sedang", weight: 3, startDate: today(), deadline: addDays(today(), 3), ...task2 };
+    const fields = [
+      { k: "title", label: "Judul tugas", full: true },
+      { k: "desc", label: "Deskripsi pekerjaan", type: "area" },
+      { k: "unitId", label: "Unit usaha", type: "select", options: db.units.filter((u) => a.assignUnits.includes(u.id)).map((u) => [u.id, u.name]), all: "Pilih unit" },
+      { k: "assigneeId", label: "Penanggung jawab", type: "select", all: "Pilih pegawai", options: (v) => db.employees.filter((e) => e.unitId === v.unitId && !e.isManager && isActive(e)).map((e) => [e.id, e.name]) },
+      { k: "priority", label: "Prioritas", type: "select", options: PRIORITAS },
+      { k: "weight", label: "Bobot pekerjaan", type: "select", options: [[1, "1 - Sangat ringan"], [2, "2 - Ringan"], [3, "3 - Sedang"], [4, "4 - Berat"], [5, "5 - Sangat berat"]] },
+      { k: "startDate", label: "Tanggal mulai", type: "date" },
+      { k: "deadline", label: "Deadline", type: "date" },
+      { k: "workplanId", label: "Bagian dari rencana kerja", type: "select", all: "Tidak terkait", full: true, options: (v) => a.plans.filter((p) => !p.unitId || p.unitId === v.unitId).map((p) => [p.id, `${p.level}: ${p.name}`]) },
+      { k: "notes", label: "Catatan", type: "area" }
+    ];
+    return /* @__PURE__ */ React.createElement(Modal, { title: task2.id ? "Ubah tugas" : "Tugas baru", onClose, wide: true }, /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Pemberi tugas: ", empName(db, task2.createdBy || a.user.id), ". Nomor tugas dibuat otomatis."), /* @__PURE__ */ React.createElement(Form, { initial, fields, onCancel: onClose, submitLabel: task2.id ? "Simpan perubahan" : "Bagikan tugas", onSubmit: (v) => {
+      const r = dispatch("saveTask", v, task2.id ? "Tugas diperbarui" : "Tugas dibagikan", true);
+      if (r.error) return r.error;
+      onClose();
+      openTask(r.result);
+    } }));
+  }
+  var KINDS = { jpg: "foto", jpeg: "foto", png: "foto", webp: "foto", gif: "foto", pdf: "pdf", docx: "dokumen", txt: "dokumen", xlsx: "spreadsheet", csv: "spreadsheet" };
+  var KIND_LABEL = { foto: "Foto kegiatan", dokumen: "Dokumen laporan", pdf: "File PDF", spreadsheet: "Spreadsheet", catatan: "Catatan hasil" };
+  var MAX = 4 * 1048576;
+  async function shrinkImage(file) {
+    try {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size < 1048576) return file;
+      const bmp = await createImageBitmap(file), k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const b = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.82));
+      return b && b.size < file.size ? new File([b], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : file;
+    } catch { return file; }
+  }
+  function EvidenceItem({ ev, onRemove }) {
+    const { db, notify } = useApp();
+    const [url, setUrl] = React.useState(null);
+    React.useEffect(() => {
+      let u, live = true;
+      if (ev.kind === "foto") repository.getFile(ev.id).then((b) => {
+        if (b && live) {
+          u = URL.createObjectURL(b);
+          setUrl(u);
+        }
+      });
+      return () => {
+        live = false;
+        u && URL.revokeObjectURL(u);
+      };
+    }, [ev.id]);
+    const download = async () => {
+      const data = ev.content != null ? new Blob([ev.content]) : await repository.getFile(ev.id);
+      if (!data) return notify("File tidak ditemukan di perangkat ini. File hanya tersimpan di browser tempat diunggah.", true);
+      saveFile(ev.name, data, notify);
+    };
+    return /* @__PURE__ */ React.createElement("div", { className: "ev" }, url ? /* @__PURE__ */ React.createElement("img", { src: url, alt: ev.name }) : /* @__PURE__ */ React.createElement("span", { className: "ev-ico" }, ev.kind === "catatan" ? "TXT" : ev.name.split(".").pop().toUpperCase()), /* @__PURE__ */ React.createElement("div", { className: "grow" }, /* @__PURE__ */ React.createElement("b", null, ev.name), ev.text && /* @__PURE__ */ React.createElement("p", null, ev.text), /* @__PURE__ */ React.createElement("small", null, KIND_LABEL[ev.kind], ev.size ? " · " + fmtSize(ev.size) : "", " · ", empName(db, ev.by), " · ", fmtStamp(ev.at))), /* @__PURE__ */ React.createElement("div", { className: "row" }, ev.kind !== "catatan" && /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: download }, "Unduh"), onRemove && /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: onRemove }, "Hapus")));
+  }
+  function TaskDetail({ id, onClose }) {
+    const { db, a, dispatch, editTask, notify } = useApp();
+    const t = db.tasks.find((x) => x.id === id);
+    const [note, setNote] = React.useState("");
+    const [summary, setSummary] = React.useState("");
+    const [review, setReview] = React.useState("");
+    const [quality, setQuality] = React.useState(0);
+    const [err, setErr] = React.useState("");
+    const [del, setDel] = React.useState(false);
+    if (!t || !a.seesTask(t)) return null;
+    const act = (name, payload, msg) => {
+      const r = dispatch(name, { id, ...payload }, msg, true);
+      setErr(r.error || "");
+      return !r.error;
+    };
+    const upload = async (e) => {
+      const files = [...e.target.files];
+      e.target.value = "";
+      for (const raw of files) {
+        const file = await shrinkImage(raw);
+        const kind = KINDS[file.name.split(".").pop().toLowerCase()];
+        if (!kind) {
+          setErr(`${file.name}: jenis file tidak didukung. Gunakan JPG, PNG, PDF, DOCX, XLSX, CSV, atau TXT.`);
+          continue;
+        }
+        if (file.size > MAX) {
+          setErr(`${file.name}: ukuran melebihi 4 MB.`);
+          continue;
+        }
+        if (!file.size) {
+          setErr(`${file.name}: file kosong.`);
+          continue;
+        }
+        const evId = uid("ev");
+        const kept = await repository.putFile(evId, file);
+        if (!kept) notify("Browser ini tidak bisa menyimpan file. File akan hilang saat halaman dimuat ulang.", true);
+        act("addEvidence", { item: { id: evId, kind, name: file.name, size: file.size } }, "Bukti diunggah");
+      }
+    };
+    const plan = db.workplans.find((p) => p.id === t.workplanId);
+    const work = a.canWork(t), d = daysLeft(t);
+    const info = [
+      ["Unit usaha", unitName(db, t.unitId)],
+      ["Pemberi tugas", empName(db, t.createdBy)],
+      ["Penanggung jawab", empName(db, t.assigneeId)],
+      ["Prioritas", /* @__PURE__ */ React.createElement(Prio, { p: t.priority })],
+      ["Bobot", t.weight + " dari 5"],
+      ["Tanggal mulai", fmtDate(t.startDate)],
+      ["Deadline", fmtDate(t.deadline) + (t.status !== "selesai" && t.status !== "verifikasi" ? d < 0 ? ` (lewat ${-d} hari)` : ` (${d} hari lagi)` : "")],
+      ["Rencana kerja", plan?.name || "-"],
+      ...t.quality && t.status === "selesai" ? [["Nilai kualitas", t.quality + " / 5"]] : [],
+      ...t.revisions ? [["Jumlah revisi", t.revisions]] : []
+    ];
+    return /* @__PURE__ */ React.createElement(Modal, { title: `${t.no} · ${t.title}`, onClose, wide: true }, /* @__PURE__ */ React.createElement("div", { className: "row between wrap" }, /* @__PURE__ */ React.createElement("div", { className: "row wrap" }, /* @__PURE__ */ React.createElement(StatusBadge, { task: t }), t.precheck && t.status === "verifikasi" && /* @__PURE__ */ React.createElement(Badge, { tone: "info" }, "Lolos periksa awal: ", empName(db, t.precheck.by))), /* @__PURE__ */ React.createElement("div", { className: "row" }, a.canEditTask(t) && /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: () => {
+      onClose();
+      editTask(t);
+    } }, "Ubah"), a.canDeleteTask(t) && /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: () => setDel(true) }, "Hapus"))), /* @__PURE__ */ React.createElement("p", null, t.desc), t.notes && /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Catatan: ", t.notes), /* @__PURE__ */ React.createElement("dl", { className: "facts" }, info.map(([k, v]) => /* @__PURE__ */ React.createElement("div", { key: k }, /* @__PURE__ */ React.createElement("dt", null, k), /* @__PURE__ */ React.createElement("dd", null, v)))), /* @__PURE__ */ React.createElement("h3", null, "Bukti pekerjaan (", t.evidence.length, ")"), t.evidence.map((ev) => /* @__PURE__ */ React.createElement(EvidenceItem, { key: ev.id, ev, onRemove: work && ev.by === a.user.id ? () => {
+      act("removeEvidence", { evId: ev.id }, "Bukti dihapus");
+      repository.delFile(ev.id);
+    } : null })), !t.evidence.length && /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Belum ada bukti."), work && /* @__PURE__ */ React.createElement("label", { className: "upload" }, /* @__PURE__ */ React.createElement("input", { type: "file", multiple: true, accept: ".jpg,.jpeg,.png,.webp,.gif,.pdf,.docx,.xlsx,.csv,.txt", onChange: upload }), /* @__PURE__ */ React.createElement("b", null, "Unggah bukti"), /* @__PURE__ */ React.createElement("small", null, "Foto, PDF, DOCX, XLSX, CSV, atau TXT. Maksimal 5 MB per file.")), err && /* @__PURE__ */ React.createElement("p", { className: "form-err", role: "alert" }, err), work && /* @__PURE__ */ React.createElement("div", { className: "panel" }, /* @__PURE__ */ React.createElement("h3", null, "Pekerjaan saya"), t.status !== "proses" && /* @__PURE__ */ React.createElement("button", { className: "btn ghost", onClick: () => act("start", {}, "Tugas dimulai") }, t.status === "revisi" ? "Kerjakan revisi" : "Mulai kerjakan"), /* @__PURE__ */ React.createElement(Field, { label: "Ringkasan hasil untuk diajukan", hint: "Tugas baru berstatus selesai setelah atasan memverifikasi." }, /* @__PURE__ */ React.createElement("textarea", { id: "summary", rows: "3", value: summary, onChange: (e) => setSummary(e.target.value) })), /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: () => act("submit", { summary }, "Diajukan untuk verifikasi") && setSummary("") }, "Ajukan penyelesaian")), (a.canVerify(t) || a.canPrecheck(t)) && /* @__PURE__ */ React.createElement("div", { className: "panel" }, /* @__PURE__ */ React.createElement("h3", null, a.canVerify(t) ? "Verifikasi hasil pekerjaan" : "Pemeriksaan awal bukti"), a.canVerify(t) && /* @__PURE__ */ React.createElement("div", { className: "rating", role: "radiogroup", "aria-label": "Nilai kualitas" }, /* @__PURE__ */ React.createElement("span", null, "Nilai kualitas"), [1, 2, 3, 4, 5].map((n) => /* @__PURE__ */ React.createElement("button", { type: "button", key: n, role: "radio", "aria-checked": quality === n, onClick: () => setQuality(n) }, n)), /* @__PURE__ */ React.createElement("small", null, "1 buruk, 5 sangat baik")), /* @__PURE__ */ React.createElement(Field, { label: "Catatan pemeriksaan", hint: "Wajib diisi bila meminta revisi." }, /* @__PURE__ */ React.createElement("textarea", { id: "review", rows: "2", value: review, onChange: (e) => setReview(e.target.value) })), /* @__PURE__ */ React.createElement("div", { className: "row wrap" }, a.canVerify(t) && /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: () => act("approve", { quality, note: review }, "Tugas diverifikasi selesai") }, "Setujui, tugas selesai"), a.canPrecheck(t) && !t.precheck && /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: () => act("precheck", { note: review }, "Pemeriksaan awal dicatat") }, "Teruskan ke manajer"), /* @__PURE__ */ React.createElement("button", { className: "btn ghost", onClick: () => act("revise", { note: review }, "Revisi diminta") && setReview("") }, "Minta revisi"))), /* @__PURE__ */ React.createElement("h3", null, "Riwayat dan catatan perkembangan"), (work || a.canDirect(t)) && /* @__PURE__ */ React.createElement("form", { className: "note-form", onSubmit: (e) => {
+      e.preventDefault();
+      act("addNote", { note }, work ? "Catatan ditambahkan" : "Arahan dikirim") && setNote("");
+    } }, /* @__PURE__ */ React.createElement("input", { id: "note", value: note, onChange: (e) => setNote(e.target.value), placeholder: work ? "Tulis perkembangan pekerjaan" : "Tulis arahan untuk pegawai", "aria-label": work ? "Catatan perkembangan" : "Arahan" }), /* @__PURE__ */ React.createElement("button", { className: "btn" }, work ? "Tambah catatan" : "Kirim arahan")), /* @__PURE__ */ React.createElement("ol", { className: "timeline" }, [...t.log].reverse().map((l, i) => /* @__PURE__ */ React.createElement("li", { key: i, className: l.type }, /* @__PURE__ */ React.createElement("p", null, l.type === "arahan" && /* @__PURE__ */ React.createElement(Badge, { tone: "warn" }, "Arahan"), " ", l.text), /* @__PURE__ */ React.createElement("small", null, empName(db, l.by), " · ", fmtStamp(l.at))))), del && /* @__PURE__ */ React.createElement(
+      Confirm,
+      {
+        title: "Hapus tugas?",
+        message: `${t.no} beserta bukti dan riwayatnya akan dihapus permanen.`,
+        onClose: () => setDel(false),
+        onYes: () => {
+          const files = t.evidence.map((e) => e.id);
+          if (act("deleteTask", {}, "Tugas dihapus")) {
+            files.forEach(repository.delFile);
+            onClose();
+          }
+        }
+      }
+    ));
+  }
+
+  // src/pages/Monitoring.jsx
+  function Monitoring() {
+    const { db, a, openTask } = useApp();
+    const [tab, setTab] = React.useState("perhatian");
+    const [unit, setUnit] = React.useState("");
+    const [q, setQ] = React.useState("");
+    const match = (id, unitId) => (!unit || unitId === unit) && (!q || empName(db, id).toLowerCase().includes(q.toLowerCase()));
+    const tasks = a.tasks.filter((t) => match(t.assigneeId, t.unitId));
+    const groups = [
+      ["Terlambat", "crit", tasks.filter((t) => effStatus(t) === "terlambat")],
+      ["Mendekati deadline", "warn", tasks.filter((t) => ["belum", "proses", "revisi"].includes(effStatus(t)) && daysLeft(t) <= db.settings.dueSoonDays)],
+      ["Belum dikerjakan", "mute", tasks.filter((t) => t.status === "belum")],
+      ["Menunggu verifikasi", "info", tasks.filter((t) => t.status === "verifikasi")]
+    ];
+    const people = a.employees.filter((e) => !e.isManager && isActive(e) && match(e.id, e.unitId));
+    const feed = tasks.flatMap((t) => t.log.filter((l) => l.type === "catatan" || l.type === "arahan").map((l) => ({ ...l, t }))).sort((x, y) => y.at.localeCompare(x.at)).slice(0, 30);
+    const alerts = attention(db, a).filter((x) => x.level === "crit").length;
+    return /* @__PURE__ */ React.createElement("div", { className: "stack" }, alerts > 0 && /* @__PURE__ */ React.createElement("div", { className: "alert crit", role: "status" }, /* @__PURE__ */ React.createElement("b", null, alerts, " tugas terlambat"), " perlu arahan Anda. Buka tugas untuk mengirim arahan."), /* @__PURE__ */ React.createElement("div", { className: "toolbar" }, /* @__PURE__ */ React.createElement("div", { className: "seg", role: "tablist" }, [["perhatian", "Perlu perhatian"], ["pegawai", "Per pegawai"], ["catatan", "Catatan perkembangan"]].map(([k, l]) => /* @__PURE__ */ React.createElement("button", { key: k, role: "tab", "aria-selected": tab === k, onClick: () => setTab(k) }, l)))), /* @__PURE__ */ React.createElement("div", { className: "filters" }, /* @__PURE__ */ React.createElement("input", { type: "search", id: "q-mon", placeholder: "Cari nama pegawai", value: q, onChange: (e) => setQ(e.target.value) }), /* @__PURE__ */ React.createElement(Select, { "aria-label": "Unit", value: unit, onChange: setUnit, all: "Semua unit", options: a.unitList.map((u) => [u.id, u.name]) })), tab === "perhatian" && /* @__PURE__ */ React.createElement("div", { className: "grid2" }, groups.map(([title, tone, list]) => /* @__PURE__ */ React.createElement(Card, { key: title, title, action: /* @__PURE__ */ React.createElement(Badge, { tone: list.length ? tone : "good" }, list.length) }, !list.length ? /* @__PURE__ */ React.createElement(Empty, null, "Tidak ada.") : /* @__PURE__ */ React.createElement("ul", { className: "follow" }, list.sort((x, y) => x.deadline.localeCompare(y.deadline)).map((t) => /* @__PURE__ */ React.createElement("li", { key: t.id }, /* @__PURE__ */ React.createElement("button", { onClick: () => openTask(t.id) }, /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", null, t.title), /* @__PURE__ */ React.createElement("small", null, empName(db, t.assigneeId), " · deadline ", fmtDate(t.deadline))), /* @__PURE__ */ React.createElement(StatusBadge, { task: t })))))))), tab === "pegawai" && /* @__PURE__ */ React.createElement("div", { className: "stack" }, people.map((e) => {
+      const ts = tasks.filter((t) => t.assigneeId === e.id);
+      const open = ts.filter((t) => t.status !== "selesai");
+      const late = ts.filter((t) => effStatus(t) === "terlambat").length;
+      return /* @__PURE__ */ React.createElement("details", { className: "card person", key: e.id }, /* @__PURE__ */ React.createElement("summary", null, /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", null, e.name), /* @__PURE__ */ React.createElement("small", { className: "block" }, e.position, " · ", unitName(db, e.unitId))), /* @__PURE__ */ React.createElement("span", { className: "row wrap" }, late > 0 && /* @__PURE__ */ React.createElement(Badge, { tone: "crit" }, late, " terlambat"), /* @__PURE__ */ React.createElement(Badge, { tone: "info" }, open.length, " aktif"), /* @__PURE__ */ React.createElement(Badge, { tone: "good" }, ts.length - open.length, " selesai"), !ts.length && /* @__PURE__ */ React.createElement(Badge, { tone: "warn" }, "Belum diberi tugas"))), open.length ? /* @__PURE__ */ React.createElement("ul", { className: "follow" }, open.map((t) => {
+        const last = [...t.log].reverse().find((l) => l.type === "catatan");
+        return /* @__PURE__ */ React.createElement("li", { key: t.id }, /* @__PURE__ */ React.createElement("button", { onClick: () => openTask(t.id) }, /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", null, t.title), /* @__PURE__ */ React.createElement("small", null, last ? `Catatan terakhir ${fmtStamp(last.at)}: ${last.text}` : "Belum ada catatan perkembangan")), /* @__PURE__ */ React.createElement(StatusBadge, { task: t })));
+      })) : /* @__PURE__ */ React.createElement(Empty, null, "Tidak ada tugas aktif."));
+    }), !people.length && /* @__PURE__ */ React.createElement(Empty, null, "Tidak ada pegawai yang cocok.")), tab === "catatan" && /* @__PURE__ */ React.createElement(Card, { title: "30 catatan dan arahan terbaru" }, !feed.length ? /* @__PURE__ */ React.createElement(Empty, null, "Belum ada catatan.") : /* @__PURE__ */ React.createElement("ul", { className: "follow" }, feed.map((l, i) => /* @__PURE__ */ React.createElement("li", { key: i }, /* @__PURE__ */ React.createElement("button", { onClick: () => openTask(l.t.id) }, l.type === "arahan" && /* @__PURE__ */ React.createElement(Badge, { tone: "warn" }, "Arahan"), /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", null, l.text), /* @__PURE__ */ React.createElement("small", null, empName(db, l.by), " · ", l.t.no, " ", l.t.title, " · ", fmtStamp(l.at)))))))));
+  }
+
+  // src/pages/People.jsx
+  function Employees() {
+    const { db, dispatch } = useApp();
+    const [q, setQ] = React.useState("");
+    const [unit, setUnit] = React.useState("");
+    const [status, setStatus] = React.useState("");
+    const [role, setRole] = React.useState("");
+    const [edit, setEdit] = React.useState(null);
+    const [del, setDel] = React.useState(null);
+    const list = db.employees.filter((e) => (!unit || e.unitId === unit) && (!status || e.status === status) && (!role || roleOf(db, e) === role) && (!q || `${e.id} ${e.name} ${e.position} ${e.phone}`.toLowerCase().includes(q.toLowerCase())));
+    const fields = [
+      { k: "name", label: "Nama lengkap", full: true },
+      { k: "position", label: "Jabatan" },
+      { k: "unitId", label: "Unit kerja", type: "select", all: "Pilih unit", options: db.units.map((u) => [u.id, u.name]), hidden: () => edit?.isManager },
+      { k: "phone", label: "Nomor telepon", type: "tel" },
+      { k: "status", label: "Status kepegawaian", type: "select", options: EMP_STATUS },
+      { k: "joined", label: "Tanggal bergabung", type: "date" },
+      { k: "pin", label: "PIN masuk", hint: "4 sampai 6 angka." }
+    ];
+    return /* @__PURE__ */ React.createElement("div", { className: "stack" }, /* @__PURE__ */ React.createElement("div", { className: "toolbar" }, /* @__PURE__ */ React.createElement("p", { className: "muted" }, list.length, " dari ", db.employees.length, " pegawai. Peran Kepala Unit diatur di menu Unit Usaha."), /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: () => setEdit({ status: "Tetap", joined: today(), unitId: "", pin: "1234" }) }, /* @__PURE__ */ React.createElement(Icon, { n: "plus", s: 16 }), "Tambah pegawai")), /* @__PURE__ */ React.createElement("div", { className: "filters" }, /* @__PURE__ */ React.createElement("input", { type: "search", id: "q-emp", placeholder: "Cari ID, nama, jabatan, telepon", value: q, onChange: (e) => setQ(e.target.value) }), /* @__PURE__ */ React.createElement(Select, { "aria-label": "Unit", value: unit, onChange: setUnit, all: "Semua unit", options: db.units.map((u) => [u.id, u.name]) }), /* @__PURE__ */ React.createElement(Select, { "aria-label": "Status", value: status, onChange: setStatus, all: "Semua status", options: EMP_STATUS }), /* @__PURE__ */ React.createElement(Select, { "aria-label": "Peran", value: role, onChange: setRole, all: "Semua peran", options: Object.entries(ROLE_LABEL) })), /* @__PURE__ */ React.createElement(Card, null, /* @__PURE__ */ React.createElement(Table, { head: ["ID", "Nama lengkap", "Unit kerja", "Telepon", "Status", "Bergabung", "Aksi"], rows: list.map((e) => ({ key: e.id, cells: [
+      /* @__PURE__ */ React.createElement("span", { className: "mono" }, e.id),
+      /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, e.name), /* @__PURE__ */ React.createElement("small", { className: "block" }, e.position, " · ", ROLE_LABEL[roleOf(db, e)])),
+      e.unitId ? unitName(db, e.unitId) : "-",
+      e.phone || "-",
+      /* @__PURE__ */ React.createElement(Badge, { tone: isActive(e) ? "good" : "mute" }, e.status),
+      fmtDate(e.joined),
+      /* @__PURE__ */ React.createElement("span", { className: "row" }, /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: () => setEdit(e) }, "Ubah"), !e.isManager && /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: () => setDel(e) }, "Hapus"))
+    ] })) })), edit && /* @__PURE__ */ React.createElement(Modal, { title: edit.id ? `Ubah pegawai ${edit.id}` : "Tambah pegawai", onClose: () => setEdit(null) }, /* @__PURE__ */ React.createElement(Form, { initial: edit, fields, onCancel: () => setEdit(null), onSubmit: (v) => {
+      const r = dispatch("saveEmployee", v, "Data pegawai disimpan", true);
+      if (r.error) return r.error;
+      setEdit(null);
+    } })), del && /* @__PURE__ */ React.createElement(Confirm, { title: "Hapus pegawai?", message: `${del.name} (${del.id}) akan dihapus permanen.`, onClose: () => setDel(null), onYes: () => dispatch("deleteEmployee", { id: del.id }, "Pegawai dihapus") }));
+  }
+  function Units() {
+    const { db, dispatch, go } = useApp();
+    const [edit, setEdit] = React.useState(null);
+    const [del, setDel] = React.useState(null);
+    const [q, setQ] = React.useState("");
+    const list = db.units.filter((u) => !q || `${u.name} ${u.desc} ${empName(db, u.headId)}`.toLowerCase().includes(q.toLowerCase()));
+    const fields = [
+      { k: "name", label: "Nama unit", full: true },
+      { k: "desc", label: "Keterangan", type: "area" },
+      {
+        k: "headId",
+        label: "Kepala / penanggung jawab",
+        type: "select",
+        all: "Belum ditentukan",
+        full: true,
+        options: db.employees.filter((e) => !e.isManager && isActive(e)).map((e) => [e.id, `${e.name} (${e.unitId ? unitName(db, e.unitId) : "tanpa unit"})`])
+      },
+      { k: "canAssign", label: "Kepala unit boleh membagikan tugas kepada anggota", type: "check" }
+    ];
+    return /* @__PURE__ */ React.createElement("div", { className: "stack" }, /* @__PURE__ */ React.createElement("div", { className: "toolbar" }, /* @__PURE__ */ React.createElement("input", { type: "search", id: "q-unit", placeholder: "Cari unit atau kepala unit", value: q, onChange: (e) => setQ(e.target.value) }), /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: () => setEdit({ canAssign: false }) }, /* @__PURE__ */ React.createElement(Icon, { n: "plus", s: 16 }), "Tambah unit")), /* @__PURE__ */ React.createElement("div", { className: "grid3" }, list.map((u) => {
+      const members = db.employees.filter((e) => e.unitId === u.id && isActive(e)).length;
+      const ts = db.tasks.filter((t) => t.unitId === u.id);
+      return /* @__PURE__ */ React.createElement(Card, { key: u.id, title: u.name }, /* @__PURE__ */ React.createElement("p", { className: "muted" }, u.desc || "Tanpa keterangan"), /* @__PURE__ */ React.createElement("dl", { className: "facts" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Kepala unit"), /* @__PURE__ */ React.createElement("dd", null, u.headId ? empName(db, u.headId) : /* @__PURE__ */ React.createElement(Badge, { tone: "warn" }, "Belum ada"))), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Anggota aktif"), /* @__PURE__ */ React.createElement("dd", null, members)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Tugas aktif"), /* @__PURE__ */ React.createElement("dd", null, ts.filter((t) => t.status !== "selesai").length, " (", ts.filter((t) => effStatus(t) === "terlambat").length, " terlambat)")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("dt", null, "Bagi tugas"), /* @__PURE__ */ React.createElement("dd", null, u.canAssign ? "Diizinkan" : "Hanya manajer"))), /* @__PURE__ */ React.createElement("div", { className: "row" }, /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: () => setEdit(u) }, "Ubah"), /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: () => setDel(u) }, "Hapus")));
+    })), !list.length && /* @__PURE__ */ React.createElement(Empty, null, "Belum ada unit yang cocok."), edit && /* @__PURE__ */ React.createElement(Modal, { title: edit.id ? "Ubah unit usaha" : "Tambah unit usaha", onClose: () => setEdit(null) }, /* @__PURE__ */ React.createElement(Form, { initial: edit, fields, onCancel: () => setEdit(null), onSubmit: (v) => {
+      const r = dispatch("saveUnit", v, "Unit usaha disimpan", true);
+      if (r.error) return r.error;
+      setEdit(null);
+    } })), del && /* @__PURE__ */ React.createElement(Confirm, { title: "Hapus unit?", message: `Unit ${del.name} akan dihapus.`, onClose: () => setDel(null), onYes: () => dispatch("deleteUnit", { id: del.id }, "Unit dihapus") }));
+  }
+
+  // src/pages/Workplans.jsx
+  var TONE2 = { "Belum mulai": "mute", Berjalan: "info", Tercapai: "good", Tertunda: "serious" };
+  function Workplans() {
+    const { db, a, dispatch } = useApp();
+    const [level, setLevel] = React.useState("");
+    const [status, setStatus] = React.useState("");
+    const [q, setQ] = React.useState("");
+    const [edit, setEdit] = React.useState(null);
+    const [real, setReal] = React.useState(null);
+    const [del, setDel] = React.useState(null);
+    const list = a.plans.filter((p) => (!level || p.level === level) && (!status || p.status === status) && (!q || `${p.name} ${p.goal} ${empName(db, p.ownerId)}`.toLowerCase().includes(q.toLowerCase()))).sort((x, y) => LEVELS.indexOf(x.level) - LEVELS.indexOf(y.level) || x.start.localeCompare(y.start));
+    const fields = [
+      { k: "level", label: "Periode rencana", type: "select", options: LEVELS },
+      { k: "unitId", label: "Unit usaha", type: "select", all: "Seluruh koperasi", options: db.units.map((u) => [u.id, u.name]) },
+      { k: "name", label: "Nama program", full: true },
+      { k: "goal", label: "Tujuan", type: "area" },
+      { k: "indicator", label: "Indikator keberhasilan", full: true },
+      { k: "target", label: "Target (angka)", type: "number" },
+      { k: "unit", label: "Satuan", hint: "Contoh: %, anggota, hektare" },
+      { k: "actual", label: "Realisasi saat ini", type: "number" },
+      { k: "status", label: "Status realisasi", type: "select", options: REALISASI },
+      { k: "start", label: "Mulai", type: "date" },
+      { k: "end", label: "Selesai", type: "date" },
+      { k: "ownerId", label: "Penanggung jawab", type: "select", all: "Pilih", options: db.employees.filter(isActive).map((e) => [e.id, e.name]) },
+      { k: "parentId", label: "Turunan dari rencana", type: "select", all: "Tidak ada", options: (v) => db.workplans.filter((p) => p.id !== v.id && LEVELS.indexOf(p.level) < LEVELS.indexOf(v.level)).map((p) => [p.id, p.name]) }
+    ];
+    return /* @__PURE__ */ React.createElement("div", { className: "stack" }, /* @__PURE__ */ React.createElement("div", { className: "toolbar" }, /* @__PURE__ */ React.createElement("div", { className: "seg", role: "tablist" }, ["", ...LEVELS].map((l) => /* @__PURE__ */ React.createElement("button", { key: l, role: "tab", "aria-selected": level === l, onClick: () => setLevel(l) }, l || "Semua"))), a.isMgr && /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: () => setEdit({ level: level || "Bulanan", status: "Belum mulai", actual: 0, start: monthStart(today()), end: monthEnd(today()) }) }, /* @__PURE__ */ React.createElement(Icon, { n: "plus", s: 16 }), "Rencana baru")), /* @__PURE__ */ React.createElement("div", { className: "filters" }, /* @__PURE__ */ React.createElement("input", { type: "search", id: "q-wp", placeholder: "Cari program atau penanggung jawab", value: q, onChange: (e) => setQ(e.target.value) }), /* @__PURE__ */ React.createElement(Select, { "aria-label": "Status realisasi", value: status, onChange: setStatus, all: "Semua status realisasi", options: REALISASI })), !list.length && /* @__PURE__ */ React.createElement(Empty, null, "Belum ada rencana kerja yang cocok."), /* @__PURE__ */ React.createElement("div", { className: "grid2" }, list.map((p) => {
+      const linked = db.tasks.filter((t) => t.workplanId === p.id);
+      const parent = db.workplans.find((x) => x.id === p.parentId);
+      return /* @__PURE__ */ React.createElement(Card, { key: p.id, title: p.name, action: /* @__PURE__ */ React.createElement(Badge, { tone: TONE2[p.status] }, p.status) }, /* @__PURE__ */ React.createElement("p", { className: "muted" }, p.level, " · ", p.unitId ? unitName(db, p.unitId) : "Seluruh koperasi", " · ", fmtDate(p.start), " s.d. ", fmtDate(p.end)), /* @__PURE__ */ React.createElement("p", null, p.goal), /* @__PURE__ */ React.createElement("div", { className: "progress-line" }, /* @__PURE__ */ React.createElement("span", null, p.indicator), /* @__PURE__ */ React.createElement("b", null, p.actual, " / ", p.target, " ", p.unit, " (", pct(p.actual, p.target), "%)")), /* @__PURE__ */ React.createElement(Bar, { value: pct(p.actual, p.target) }), /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Penanggung jawab: ", empName(db, p.ownerId), parent ? ` · Turunan dari ${parent.name}` : "", linked.length ? ` · ${linked.filter((t) => t.status === "selesai").length}/${linked.length} tugas terkait selesai` : ""), p.end < today() && p.status !== "Tercapai" && /* @__PURE__ */ React.createElement(Badge, { tone: "crit" }, "Melewati jadwal"), /* @__PURE__ */ React.createElement("div", { className: "row wrap" }, a.canUpdatePlan(p) && /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: () => setReal(p) }, "Perbarui realisasi"), a.isMgr && /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: () => setEdit(p) }, "Ubah"), a.isMgr && /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: () => setDel(p) }, "Hapus")));
+    })), edit && /* @__PURE__ */ React.createElement(Modal, { title: edit.id ? "Ubah rencana kerja" : "Rencana kerja baru", onClose: () => setEdit(null), wide: true }, /* @__PURE__ */ React.createElement(Form, { initial: edit, fields, onCancel: () => setEdit(null), onSubmit: (v) => {
+      const r = dispatch("savePlan", v, "Rencana kerja disimpan", true);
+      if (r.error) return r.error;
+      setEdit(null);
+    } })), real && /* @__PURE__ */ React.createElement(Modal, { title: "Perbarui realisasi", onClose: () => setReal(null) }, /* @__PURE__ */ React.createElement("p", null, real.name, ": target ", real.target, " ", real.unit), /* @__PURE__ */ React.createElement(
+      Form,
+      {
+        initial: { actual: real.actual, status: real.status },
+        onCancel: () => setReal(null),
+        fields: [{ k: "actual", label: `Realisasi (${real.unit})`, type: "number" }, { k: "status", label: "Status realisasi", type: "select", options: REALISASI }],
+        onSubmit: (v) => {
+          const r = dispatch("updateRealisasi", { id: real.id, ...v }, "Realisasi diperbarui", true);
+          if (r.error) return r.error;
+          setReal(null);
+        }
+      }
+    )), del && /* @__PURE__ */ React.createElement(Confirm, { title: "Hapus rencana kerja?", message: `${del.name} akan dihapus. Tugas terkait tetap ada.`, onClose: () => setDel(null), onYes: () => dispatch("deletePlan", { id: del.id }, "Rencana dihapus") }));
+  }
+
+  // src/pages/Evidence.jsx
+  function EvidenceCenter() {
+    const { db, a, openTask } = useApp();
+    const [tab, setTab] = React.useState("antrian");
+    const [kind, setKind] = React.useState("");
+    const [who, setWho] = React.useState("");
+    const [q, setQ] = React.useState("");
+    const base = a.tasks.filter((t) => (!who || t.assigneeId === who) && (!q || `${t.no} ${t.title} ${t.evidence.map((e) => e.name + " " + (e.text || "")).join(" ")}`.toLowerCase().includes(q.toLowerCase())));
+    const queue = base.filter((t) => t.status === "verifikasi" || t.status === "revisi");
+    const all = base.filter((t) => t.evidence.some((e) => !kind || e.kind === kind));
+    const list = tab === "antrian" ? queue.filter((t) => !kind || t.evidence.some((e) => e.kind === kind)) : all;
+    return /* @__PURE__ */ React.createElement("div", { className: "stack" }, /* @__PURE__ */ React.createElement("div", { className: "toolbar" }, /* @__PURE__ */ React.createElement("div", { className: "seg", role: "tablist" }, /* @__PURE__ */ React.createElement("button", { role: "tab", "aria-selected": tab === "antrian", onClick: () => setTab("antrian") }, "Verifikasi dan revisi (", queue.length, ")"), /* @__PURE__ */ React.createElement("button", { role: "tab", "aria-selected": tab === "semua", onClick: () => setTab("semua") }, "Semua bukti"))), /* @__PURE__ */ React.createElement("div", { className: "filters" }, /* @__PURE__ */ React.createElement("input", { type: "search", id: "q-ev", placeholder: "Cari tugas atau nama file", value: q, onChange: (e) => setQ(e.target.value) }), /* @__PURE__ */ React.createElement(Select, { "aria-label": "Jenis bukti", value: kind, onChange: setKind, all: "Semua jenis", options: Object.entries(KIND_LABEL) }), a.role !== "pegawai" && /* @__PURE__ */ React.createElement(Select, { "aria-label": "Pegawai", value: who, onChange: setWho, all: "Semua pegawai", options: a.employees.filter((e) => !e.isManager).map((e) => [e.id, e.name]) })), !list.length && /* @__PURE__ */ React.createElement(Empty, null, tab === "antrian" ? "Tidak ada yang menunggu verifikasi atau revisi." : "Belum ada bukti. Unggah dari halaman detail tugas."), list.map((t) => /* @__PURE__ */ React.createElement(Card, { key: t.id, title: `${t.no} · ${t.title}`, action: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(StatusBadge, { task: t }), /* @__PURE__ */ React.createElement("button", { className: "btn sm", onClick: () => openTask(t.id) }, a.canVerify(t) ? "Setujui atau revisi" : a.canPrecheck(t) && !t.precheck ? "Periksa" : a.canWork(t) ? "Tambah bukti" : "Buka tugas")) }, /* @__PURE__ */ React.createElement("p", { className: "muted" }, empName(db, t.assigneeId), " · ", unitName(db, t.unitId), " · deadline ", fmtDate(t.deadline)), t.precheck && t.status === "verifikasi" && /* @__PURE__ */ React.createElement(Badge, { tone: "info" }, "Sudah diperiksa kepala unit"), t.evidence.filter((e) => !kind || e.kind === kind).map((e) => /* @__PURE__ */ React.createElement(EvidenceItem, { key: e.id, ev: e })))));
+  }
+
+  // src/pages/Performance.jsx
+  function PerformancePage() {
+    const { db, a, go } = useApp();
+    const [period, setPeriod] = React.useState("triwulan");
+    const [unit, setUnit] = React.useState("");
+    const [q, setQ] = React.useState("");
+    const [sel, setSel] = React.useState(a.role === "pegawai" ? a.user.id : null);
+    const [from, to] = periodRange(period);
+    const f = db.settings.formula;
+    const rows = a.employees.filter((e) => !e.isManager && isActive(e) && (!unit || e.unitId === unit) && (!q || e.name.toLowerCase().includes(q.toLowerCase()))).map((e) => ({ e, r: performance(db, e.id, from, to) })).sort((x, y) => (y.r.score ?? -1) - (x.r.score ?? -1));
+    const n = (v) => v == null ? "-" : Math.round(v);
+    const formula = /* @__PURE__ */ React.createElement(Card, { title: "Rumus penilaian", action: a.isMgr && /* @__PURE__ */ React.createElement("button", { className: "btn ghost sm", onClick: () => go("pengaturan") }, "Ubah rumus") }, /* @__PURE__ */ React.createElement("p", null, "Skor = jumlah (nilai komponen × bobot komponen). Setiap tugas dihitung sesuai bobot pekerjaannya (1 sampai 5), sehingga banyaknya tugas saja tidak menaikkan nilai."), /* @__PURE__ */ React.createElement("dl", { className: "formula" }, Object.entries(COMPONENTS).map(([k, [label, desc]]) => /* @__PURE__ */ React.createElement("div", { key: k }, /* @__PURE__ */ React.createElement("dt", null, label, " ", /* @__PURE__ */ React.createElement("b", null, f.weights[k], "%")), /* @__PURE__ */ React.createElement("dd", null, desc)))), /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Penalti revisi ", f.revisionPenalty, " poin. Satu catatan diharapkan tiap ", f.reportEveryDays, " hari. Bukti hanya catatan bernilai ", f.noteOnlyEvidence, ". Komponen tanpa data tidak dihitung dan bobotnya dibagi ke komponen lain. Tugas jatuh tempo = deadline sudah lewat, atau sudah diajukan."), /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Kategori: ", f.categories.map((c, i) => `${c.label} ${i === 0 ? `≥ ${c.min}` : `${c.min}–${f.categories[i - 1].min - 1}`}`).join(" · ")));
+    return /* @__PURE__ */ React.createElement("div", { className: "stack" }, /* @__PURE__ */ React.createElement("div", { className: "filters" }, /* @__PURE__ */ React.createElement(Select, { "aria-label": "Periode", value: period, onChange: setPeriod, options: Object.entries(PERIODS) }), a.role !== "pegawai" && /* @__PURE__ */ React.createElement(Select, { "aria-label": "Unit", value: unit, onChange: setUnit, all: "Semua unit", options: a.unitList.map((u) => [u.id, u.name]) }), a.role !== "pegawai" && /* @__PURE__ */ React.createElement("input", { type: "search", id: "q-perf", placeholder: "Cari nama pegawai", value: q, onChange: (e) => setQ(e.target.value) })), /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Periode ", fmtDate(from), " s.d. ", fmtDate(to)), a.role !== "pegawai" && /* @__PURE__ */ React.createElement(Card, { title: "Skor kinerja pegawai" }, /* @__PURE__ */ React.createElement(Table, { head: ["Pegawai", "Selesai", "Waktu", "Kualitas", "Bukti", "Disiplin", "Skor", "Kategori"], rows: rows.map(({ e, r }) => ({
+      key: e.id,
+      onClick: () => setSel(e.id),
+      cells: [
+        /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("button", { className: "link", onClick: (ev) => {
+          ev.stopPropagation();
+          setSel(e.id);
+        } }, e.name), /* @__PURE__ */ React.createElement("small", { className: "block" }, unitName(db, e.unitId), " · ", r.done, "/", r.count, " tugas")),
+        n(r.parts.selesai),
+        n(r.parts.waktu),
+        n(r.parts.kualitas),
+        n(r.parts.bukti),
+        n(r.parts.disiplin),
+        /* @__PURE__ */ React.createElement("b", { className: "score" }, r.score ?? "-"),
+        /* @__PURE__ */ React.createElement(CatBadge, { r })
+      ]
+    })) })), a.role === "pegawai" && /* @__PURE__ */ React.createElement(Detail, { empId: a.user.id, from, to, period }), a.role === "kepala" && !sel && /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Pilih nama untuk melihat rincian dan riwayat evaluasi."), formula, a.role !== "pegawai" && sel && /* @__PURE__ */ React.createElement(Modal, { title: `Evaluasi ${empName(db, sel)}`, onClose: () => setSel(null), wide: true }, /* @__PURE__ */ React.createElement(Detail, { empId: sel, from, to, period })));
+  }
+  function Detail({ empId, from, to, period }) {
+    const { db, a, dispatch, openTask } = useApp();
+    const r = performance(db, empId, from, to);
+    const f = db.settings.formula;
+    const [note, setNote] = React.useState("");
+    const [err, setErr] = React.useState("");
+    const reviews = db.reviews.filter((x) => x.empId === empId);
+    const history2 = db.tasks.filter((t) => t.assigneeId === empId && t.deadline >= from && t.deadline <= to).sort((x, y) => y.deadline.localeCompare(x.deadline));
+    return /* @__PURE__ */ React.createElement("div", { className: "stack" }, /* @__PURE__ */ React.createElement("div", { className: "score-head" }, /* @__PURE__ */ React.createElement("strong", null, r.score ?? "-"), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(CatBadge, { r }), /* @__PURE__ */ React.createElement("p", { className: "muted" }, r.done, " selesai dari ", r.count, " tugas jatuh tempo · ", r.points, "/", r.duePoints, " poin bobot"))), /* @__PURE__ */ React.createElement("div", null, Object.entries(COMPONENTS).map(([k, [label]]) => /* @__PURE__ */ React.createElement("div", { className: "progress", key: k }, /* @__PURE__ */ React.createElement("div", { className: "progress-line" }, /* @__PURE__ */ React.createElement("span", null, label, " (bobot ", f.weights[k], "%)"), /* @__PURE__ */ React.createElement("b", null, r.parts[k] == null ? "Belum ada data" : Math.round(r.parts[k]))), /* @__PURE__ */ React.createElement(Bar, { value: r.parts[k] || 0 })))), /* @__PURE__ */ React.createElement("h3", null, "Evaluasi dari manajer"), a.isMgr && /* @__PURE__ */ React.createElement("form", { className: "form", onSubmit: (e) => {
+      e.preventDefault();
+      const x = dispatch("addReview", { empId, note, score: r.score, period: `${fmtDate(from)} s.d. ${fmtDate(to)}` }, "Evaluasi disimpan", true);
+      setErr(x.error || "");
+      if (!x.error) setNote("");
+    } }, /* @__PURE__ */ React.createElement(Field, { label: "Catatan evaluasi", full: true }, /* @__PURE__ */ React.createElement("textarea", { id: "eval", rows: "3", value: note, onChange: (e) => setNote(e.target.value) })), err && /* @__PURE__ */ React.createElement("p", { className: "form-err full" }, err), /* @__PURE__ */ React.createElement("div", { className: "form-actions full" }, /* @__PURE__ */ React.createElement("button", { className: "btn" }, "Simpan evaluasi"))), reviews.length ? reviews.map((x) => /* @__PURE__ */ React.createElement("div", { className: "panel", key: x.id }, /* @__PURE__ */ React.createElement("p", null, x.note), /* @__PURE__ */ React.createElement("small", null, empName(db, x.by), " · ", fmtStamp(x.at), x.score != null ? ` · skor saat dinilai ${x.score}` : "", x.period ? ` · periode ${x.period}` : ""))) : /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Belum ada catatan evaluasi."), /* @__PURE__ */ React.createElement("h3", null, "Riwayat pekerjaan periode ini"), history2.length ? /* @__PURE__ */ React.createElement("ul", { className: "follow" }, history2.map((t) => /* @__PURE__ */ React.createElement("li", { key: t.id }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => openTask(t.id) }, /* @__PURE__ */ React.createElement("span", { className: "grow" }, /* @__PURE__ */ React.createElement("b", null, t.title), /* @__PURE__ */ React.createElement("small", null, t.no, " · deadline ", fmtDate(t.deadline), t.quality && t.status === "selesai" ? ` · kualitas ${t.quality}/5` : "")), /* @__PURE__ */ React.createElement(StatusBadge, { task: t }))))) : /* @__PURE__ */ React.createElement(Empty, null, "Tidak ada tugas pada periode ini."));
+  }
+
+  // src/pages/Reports.jsx
+  function Reports() {
+    const { db, a, notify } = useApp();
+    const [type, setType] = React.useState("bulanan");
+    const [date, setDate] = React.useState(today());
+    const [range, setRange] = React.useState([addDays(today(), -29), today()]);
+    const [scope, setScope] = React.useState(a.role === "pegawai" ? "pegawai" : "semua");
+    const [unit, setUnit] = React.useState(a.unitList[0]?.id || "");
+    const [who, setWho] = React.useState(a.role === "pegawai" ? a.user.id : a.employees.find((e) => !e.isManager)?.id || "");
+    const d = date || today();
+    const [from, to] = type === "harian" ? [d, d] : type === "mingguan" ? [weekStart(d), addDays(weekStart(d), 6)] : type === "bulanan" ? [monthStart(d), monthEnd(d)] : [range[0] || today(), range[1] || today()];
+    const invalid = to < from;
+    const inScope = (t) => scope === "unit" ? t.unitId === unit : scope === "pegawai" ? t.assigneeId === who : true;
+    const tasks = a.tasks.filter((t) => inScope(t) && t.startDate <= to && (t.deadline >= from || t.status !== "selesai" || localDay(t.completedAt) >= from)).sort((x, y) => x.deadline.localeCompare(y.deadline));
+    const activity = a.tasks.filter(inScope).flatMap((t) => t.log.map((l) => ({ ...l, t }))).filter((l) => localDay(l.at) >= from && localDay(l.at) <= to).sort((x, y) => x.at.localeCompare(y.at));
+    const people = a.employees.filter((e) => !e.isManager && isActive(e) && (scope === "unit" ? e.unitId === unit : scope === "pegawai" ? e.id === who : true));
+    const done = tasks.filter((t) => t.status === "selesai").length;
+    const late = tasks.filter((t) => effStatus(t) === "terlambat").length;
+    const scopeLabel = scope === "unit" ? `Unit: ${unitName(db, unit)}` : scope === "pegawai" ? `Pegawai: ${empName(db, who)}` : a.isMgr ? "Seluruh koperasi" : "Unit saya";
+    const typeLabel = { harian: "Harian", mingguan: "Mingguan", bulanan: "Bulanan", periode: "Periode" }[type];
+    const sections = [
+      { name: "Ringkasan", head: ["Indikator", "Nilai"], rows: [
+        ["Total tugas", tasks.length],
+        ["Selesai (status saat ini)", done],
+        ["Terlambat", late],
+        ["Menunggu verifikasi", tasks.filter((t) => t.status === "verifikasi").length],
+        ["Persentase penyelesaian", pct(done, tasks.length) + "%"],
+        ["Aktivitas tercatat", activity.length]
+      ] },
+      {
+        name: "Daftar tugas",
+        head: ["Nomor", "Judul", "Unit", "Penanggung jawab", "Prioritas", "Bobot", "Mulai", "Deadline", "Status", "Nilai"],
+        rows: tasks.map((t) => [t.no, t.title, unitName(db, t.unitId), empName(db, t.assigneeId), t.priority, t.weight, fmtDate(t.startDate), fmtDate(t.deadline), STATUS[effStatus(t)], t.status === "selesai" ? t.quality : "-"])
+      },
+      {
+        name: "Kinerja pegawai",
+        head: ["Pegawai", "Unit", "Tugas jatuh tempo", "Selesai", "Skor", "Kategori"],
+        rows: people.map((e) => {
+          const r = performance(db, e.id, from, to);
+          return [e.name, unitName(db, e.unitId), r.count, r.done, r.score ?? "-", r.category];
+        })
+      },
+      { name: "Aktivitas", head: ["Waktu", "Oleh", "Nomor tugas", "Keterangan"], rows: activity.map((l) => [fmtStamp(l.at), empName(db, l.by), l.t.no, l.text]) }
+    ];
+    const report = { title: `Laporan ${typeLabel} - ${db.settings.koperasi}`, subtitle: `${scopeLabel} | ${fmtDate(from)} s.d. ${fmtDate(to)} | Dibuat ${fmtDate(today())} oleh ${a.user.name}`, sample: db.meta.isSample, sections };
+    const file = (ext) => `laporan-${type}-${from}-sd-${to}.${ext}`;
+    return /* @__PURE__ */ React.createElement("div", { className: "stack" }, /* @__PURE__ */ React.createElement("div", { className: "no-print stack" }, /* @__PURE__ */ React.createElement("div", { className: "seg", role: "tablist" }, [["harian", "Harian"], ["mingguan", "Mingguan"], ["bulanan", "Bulanan"], ["periode", "Periode tertentu"]].map(([k, l]) => /* @__PURE__ */ React.createElement("button", { key: k, role: "tab", "aria-selected": type === k, onClick: () => setType(k) }, l))), /* @__PURE__ */ React.createElement("div", { className: "filters" }, type !== "periode" ? /* @__PURE__ */ React.createElement(Field, { label: "Tanggal acuan" }, /* @__PURE__ */ React.createElement("input", { type: "date", id: "r-date", value: date, onChange: (e) => setDate(e.target.value) })) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Field, { label: "Dari" }, /* @__PURE__ */ React.createElement("input", { type: "date", id: "r-from", value: range[0], onChange: (e) => setRange([e.target.value, range[1]]) })), /* @__PURE__ */ React.createElement(Field, { label: "Sampai" }, /* @__PURE__ */ React.createElement("input", { type: "date", id: "r-to", value: range[1], onChange: (e) => setRange([range[0], e.target.value]) }))), a.role !== "pegawai" && /* @__PURE__ */ React.createElement(Field, { label: "Cakupan" }, /* @__PURE__ */ React.createElement(Select, { value: scope, onChange: setScope, options: [["semua", a.isMgr ? "Seluruh koperasi" : "Unit saya"], ["unit", "Per unit usaha"], ["pegawai", "Per pegawai"]] })), scope === "unit" && /* @__PURE__ */ React.createElement(Field, { label: "Unit" }, /* @__PURE__ */ React.createElement(Select, { value: unit, onChange: setUnit, options: a.unitList.map((u) => [u.id, u.name]) })), scope === "pegawai" && a.role !== "pegawai" && /* @__PURE__ */ React.createElement(Field, { label: "Pegawai" }, /* @__PURE__ */ React.createElement(Select, { value: who, onChange: setWho, options: a.employees.filter((e) => !e.isManager).map((e) => [e.id, e.name]) }))), /* @__PURE__ */ React.createElement("div", { className: "row wrap" }, /* @__PURE__ */ React.createElement("button", { className: "btn", disabled: invalid, onClick: () => toPDF(report, file("pdf"), notify) }, "Ekspor PDF"), /* @__PURE__ */ React.createElement("button", { className: "btn ghost", disabled: invalid, onClick: () => toExcel(report, file("xlsx"), notify) }, "Ekspor Excel"), !inClaude && /* @__PURE__ */ React.createElement("button", { className: "btn ghost", onClick: () => window.print() }, "Cetak"), inClaude && /* @__PURE__ */ React.createElement("small", { className: "muted" }, "Untuk mencetak: ekspor PDF lalu cetak file tersebut."))), invalid ? /* @__PURE__ */ React.createElement("p", { className: "form-err" }, 'Tanggal "Sampai" harus sama atau setelah tanggal "Dari".') : /* @__PURE__ */ React.createElement("div", { className: "stack report" }, /* @__PURE__ */ React.createElement("div", { className: "report-head" }, /* @__PURE__ */ React.createElement("h2", null, report.title), /* @__PURE__ */ React.createElement("p", { className: "muted" }, report.subtitle), report.sample && /* @__PURE__ */ React.createElement("p", { className: "sample-mark" }, "DATA CONTOH, bukan data koperasi sebenarnya")), sections.map((s) => /* @__PURE__ */ React.createElement(Card, { key: s.name, title: s.name }, /* @__PURE__ */ React.createElement(Table, { head: s.head, empty: "Tidak ada data pada periode ini.", rows: s.rows.map((r, i) => ({ key: i, cells: r })) })))));
+  }
+
+  // src/pages/Settings.jsx
+  var toDataURL = (b) => new Promise((res) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.readAsDataURL(b);
+  });
+  function Settings() {
+    const { db, dispatch, notify, replaceDb } = useApp();
+    const [v, set] = React.useState(() => structuredClone(db.settings));
+    const [err, setErr] = React.useState("");
+    const [ask, setAsk] = React.useState(null);
+    const setF = (fn) => set((o) => {
+      const n = structuredClone(o);
+      fn(n.formula);
+      return n;
+    });
+    const total = sum(Object.values(v.formula.weights), Number);
+    const backup = async () => {
+      const files = {};
+      for (const t of db.tasks) for (const e of t.evidence) {
+        if (e.kind === "catatan" || e.content != null) continue;
+        const b = await repository.getFile(e.id);
+        if (b) files[e.id] = await toDataURL(b);
+      }
+      saveFile(`cadangan-kopdes-${today()}.json`, new Blob([JSON.stringify({ app: "KOPDES WORKPLAN", db, files })]), notify);
+    };
+    const restore = async (e) => {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        const d = data.db;
+        if (data.app !== "KOPDES WORKPLAN" || d?.version !== 1 || !["units", "employees", "tasks", "workplans", "reviews"].every((k) => Array.isArray(d[k])) || !d.employees.some((x) => x.isManager) || !d.settings?.formula)
+          throw new Error();
+        setAsk({ title: "Pulihkan cadangan?", message: "Seluruh data koperasi di server akan diganti dengan isi file cadangan.", label: "Pulihkan", yes: async () => {
+          for (const [id, url] of Object.entries(data.files || {})) if (String(url).startsWith("data:")) await repository.putFile(id, await await fetchData(url));
+          replaceDb(d, "Cadangan dipulihkan");
+        } });
+      } catch {
+        notify("File ini bukan cadangan KOPDES WORKPLAN yang valid.", true);
+      }
+    };
+    return /* @__PURE__ */ React.createElement("div", { className: "stack" }, /* @__PURE__ */ React.createElement(Card, { title: "Identitas dan rumus kinerja" }, /* @__PURE__ */ React.createElement("form", { className: "form", noValidate: true, onSubmit: (e) => {
+      e.preventDefault();
+      const r = dispatch("saveSettings", v, "Pengaturan disimpan", true);
+      setErr(r.error || "");
+    } }, /* @__PURE__ */ React.createElement(Field, { label: "Nama koperasi", full: true }, /* @__PURE__ */ React.createElement("input", { id: "s-name", value: v.koperasi, onChange: (e) => set({ ...v, koperasi: e.target.value }) })), /* @__PURE__ */ React.createElement(Field, { label: "Peringatan deadline (hari sebelumnya)" }, /* @__PURE__ */ React.createElement("input", { id: "s-soon", type: "number", min: "0", value: v.dueSoonDays, onChange: (e) => set({ ...v, dueSoonDays: e.target.value }) })), /* @__PURE__ */ React.createElement("h3", { className: "full" }, "Bobot komponen ", /* @__PURE__ */ React.createElement("small", { className: total === 100 ? "muted" : "form-err" }, "total ", total, "% (harus 100%)")), Object.entries(COMPONENTS).map(([k, [label]]) => /* @__PURE__ */ React.createElement(Field, { key: k, label: label + " (%)" }, /* @__PURE__ */ React.createElement("input", { id: "w-" + k, type: "number", min: "0", max: "100", value: v.formula.weights[k], onChange: (e) => setF((f) => {
+      f.weights[k] = e.target.value;
+    }) }))), /* @__PURE__ */ React.createElement("h3", { className: "full" }, "Parameter perhitungan"), [["revisionPenalty", "Penalti per revisi (poin)"], ["reportEveryDays", "Satu catatan tiap (hari)"], ["noteOnlyEvidence", "Nilai bukti jika hanya catatan"]].map(([k, label]) => /* @__PURE__ */ React.createElement(Field, { key: k, label }, /* @__PURE__ */ React.createElement("input", { id: "p-" + k, type: "number", min: "0", value: v.formula[k], onChange: (e) => setF((f) => {
+      f[k] = e.target.value;
+    }) }))), /* @__PURE__ */ React.createElement("h3", { className: "full" }, "Kategori kinerja"), v.formula.categories.map((c, i) => /* @__PURE__ */ React.createElement(React.Fragment, { key: i }, /* @__PURE__ */ React.createElement(Field, { label: `Nama kategori ${i + 1}` }, /* @__PURE__ */ React.createElement("input", { id: "c-l" + i, value: c.label, onChange: (e) => setF((f) => {
+      f.categories[i].label = e.target.value;
+    }) })), /* @__PURE__ */ React.createElement(Field, { label: "Skor minimal" }, /* @__PURE__ */ React.createElement("input", { id: "c-m" + i, type: "number", min: "0", max: "100", value: c.min, onChange: (e) => setF((f) => {
+      f.categories[i].min = e.target.value;
+    }) })))), err && /* @__PURE__ */ React.createElement("p", { className: "form-err full", role: "alert" }, err), /* @__PURE__ */ React.createElement("div", { className: "form-actions full" }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "btn ghost", onClick: () => set({ ...v, formula: structuredClone(DEFAULT_FORMULA) }) }, "Isi rumus bawaan"), /* @__PURE__ */ React.createElement("button", { className: "btn" }, "Simpan pengaturan")))), /* @__PURE__ */ React.createElement(Card, { title: "Data" }, /* @__PURE__ */ React.createElement("p", null, "Data tersimpan di server koperasi Anda dan dicadangkan otomatis setiap hari. Tetap unduh cadangan berkala."), /* @__PURE__ */ React.createElement("div", { className: "row wrap" }, /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: backup }, "Unduh cadangan"), /* @__PURE__ */ React.createElement("label", { className: "btn ghost" }, "Pulihkan cadangan", /* @__PURE__ */ React.createElement("input", { type: "file", accept: ".json", onChange: restore, hidden: true }))), /* @__PURE__ */ React.createElement("h3", null, "Mulai dari awal"), /* @__PURE__ */ React.createElement("p", { className: "muted" }, '"Data kosong" menghapus seluruh data contoh dan menyisakan akun manajer Anda, siap diisi data koperasi yang sebenarnya.'), /* @__PURE__ */ React.createElement("div", { className: "row wrap" }, /* @__PURE__ */ React.createElement("button", { className: "btn danger", onClick: () => setAsk({ title: "Kosongkan data?", message: "Semua pegawai, unit, tugas, dan rencana kerja akan dihapus. Akun manajer dengan PIN saat ini dipertahankan. Unduh cadangan dulu bila perlu.", label: "Kosongkan", yes: () => {
+      const me = db.employees.find((x) => x.isManager);
+      replaceDb(emptyDb(db.meta.isSample ? "Manajer Koperasi" : me.name, me.pin), "Data dikosongkan. Mulai dari menu Unit Usaha.");
+    } }) }, "Mulai dengan data kosong"))), ask && /* @__PURE__ */ React.createElement(Confirm, { title: ask.title, message: ask.message, label: ask.label, onYes: ask.yes, onClose: () => setAsk(null) }));
+  }
+  async function fetchData(url) {
+    const [head, b64] = url.split(",");
+    const bin = atob(b64), arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: head.slice(5).split(";")[0] });
+  }
+
+  // src/main.jsx
+  var NAV = {
+    dashboard: ["Dashboard", Dashboard],
+    tugas: ["Tugas", Tasks],
+    monitoring: ["Monitoring", Monitoring],
+    workplan: ["Rencana Kerja", Workplans],
+    bukti: ["Pusat Bukti", EvidenceCenter],
+    kinerja: ["Kinerja", PerformancePage],
+    laporan: ["Laporan", Reports],
+    pegawai: ["Pegawai", Employees],
+    unit: ["Unit Usaha", Units],
+    pengaturan: ["Pengaturan", Settings]
+  };
+  var readHash = () => {
+    const [page, status] = location.hash.slice(1).split("-");
+    return { page: NAV[page] ? page : "dashboard", status: status || "" };
+  };
+  function Login({ db, onLogin }) {
+    const users = db.employees.filter(isActive);
+    const [id, setId] = React.useState(users[0].id);
+    const [pin, setPin] = React.useState("");
+    const [err, setErr] = React.useState("");
+    const enter = async (u, p) => { const r = await repository.login(u.id, p); r.ok ? onLogin(u.id) : setErr(r.error || "PIN salah. Coba lagi."); };
+    const demo = ["manajer", "kepala", "pegawai"].map((r) => users.find((u) => roleOf(db, u) === r)).filter(Boolean);
+    const defaultPin = users.some((u) => u.isManager && u.pin === "1234");
+    return /* @__PURE__ */ React.createElement("main", { className: "login" }, /* @__PURE__ */ React.createElement("div", { className: "login-brand" }, /* @__PURE__ */ React.createElement("h1", null, "KOPDES", /* @__PURE__ */ React.createElement("br", null), "WORKPLAN"), /* @__PURE__ */ React.createElement("p", null, "Rencana kerja, pembagian tugas, bukti pekerjaan, dan penilaian kinerja untuk koperasi desa dan kelurahan."), /* @__PURE__ */ React.createElement("small", null, db.settings.koperasi)), /* @__PURE__ */ React.createElement("div", { className: "login-card" }, /* @__PURE__ */ React.createElement("h2", null, "Masuk"), /* @__PURE__ */ React.createElement("form", { onSubmit: (e) => {
+      e.preventDefault();
+      enter(users.find((u) => u.id === id), pin);
+    } }, /* @__PURE__ */ React.createElement(Field, { label: "Nama pengguna" }, /* @__PURE__ */ React.createElement(Select, { id: "login-user", value: id, onChange: (x) => {
+      setId(x);
+      setErr("");
+    }, options: users.map((u) => [u.id, `${u.name} (${ROLE_LABEL[roleOf(db, u)]})`]) })), /* @__PURE__ */ React.createElement(Field, { label: "PIN" }, /* @__PURE__ */ React.createElement("input", { id: "login-pin", type: "password", inputMode: "numeric", value: pin, onChange: (e) => setPin(e.target.value), autoComplete: "off" })), err && /* @__PURE__ */ React.createElement("p", { className: "form-err", role: "alert" }, err), /* @__PURE__ */ React.createElement("button", { className: "btn" }, "Masuk")), db.meta.isSample && /* @__PURE__ */ React.createElement("div", { className: "demo" }, /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("b", null, "Coba dengan data contoh"), " (PIN semua akun: 1234)"), demo.map((u) => /* @__PURE__ */ React.createElement("button", { key: u.id, className: "btn ghost", onClick: () => onLogin(u.id) }, ROLE_LABEL[roleOf(db, u)], ": ", u.name))), !db.meta.isSample && defaultPin && /* @__PURE__ */ React.createElement("p", { className: "muted" }, "PIN awal manajer 1234. Segera ganti di menu Pegawai.")));
+  }
+  function App({ initial }) {
+    const [db, setDb] = React.useState(initial);
+    const [userId, setUserId] = React.useState(() => repository.session.get());
+    const [route, setRoute] = React.useState(readHash);
+    const [detail, setDetail] = React.useState(null);
+    const [form, setForm] = React.useState(null);
+    const [toast, setToast] = React.useState(null);
+    const [drawer, setDrawer] = React.useState(false);
+    const [bell, setBell] = React.useState(false);
+    const [saveOk, setSaveOk] = React.useState(true);
+    const dbRef = React.useRef(db);
+    dbRef.current = db;
+    const timer = React.useRef();
+    const notify = (msg, bad) => {
+      setToast({ msg, bad });
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setToast(null), bad ? 6e3 : 2800);
+    };
+    const afterSave = (r) => {
+      setSaveOk(!!r.ok || !!r.conflict);
+      if (r.conflict) {
+        dbRef.current = r.conflict;
+        setDb(r.conflict);
+        notify("Data baru saja diubah pengguna lain. Layar diperbarui, mohon ulangi perubahan Anda.", true);
+      }
+    };
+    const persist = (next) => {
+      dbRef.current = next;
+      setDb(next);
+      repository.save(next).then(afterSave);
+    };
+    React.useEffect(() => {
+      const onHash = () => setRoute(readHash());
+      const poll = setInterval(async () => {
+        if (document.hidden || repository.busy) return;
+        const j = await repository.load(true);
+        if (j && j.changed && !repository.busy) { dbRef.current = j.db; setDb(j.db); }
+      }, 60e3);
+      window.addEventListener("hashchange", onHash);
+      return () => {
+        clearInterval(poll);
+        window.removeEventListener("hashchange", onHash);
+      };
+    }, []);
+    const login = (id) => {
+      repository.session.set(id);
+      setUserId(id);
+      go("dashboard");
+    };
+    const logout = () => {
+      repository.session.set(null);
+      setUserId(null);
+      setDetail(null);
+      setForm(null);
+      setBell(false);
+    };
+    function go(target) {
+      const [page2, status = ""] = target.split(":");
+      setRoute({ page: page2, status });
+      setDrawer(false);
+      setBell(false);
+      setDetail(null);
+      try {
+        history.replaceState(null, "", "#" + page2);
+      } catch {
+      }
+      window.scrollTo(0, 0);
+    }
+    const user = db.employees.find((e) => e.id === userId && isActive(e));
+    if (!user) return /* @__PURE__ */ React.createElement(Login, { db, onLogin: login });
+    const a = access(db, user);
+    const allowed = PAGES[a.role];
+    const page = allowed.includes(route.page) ? route.page : "dashboard";
+    const [title, Page] = NAV[page];
+    const alerts = attention(db, a);
+    const dispatch = (name, payload, msg, silent) => {
+      try {
+        const r = runAction(dbRef.current, userId, name, payload);
+        persist(r.db);
+        if (msg) notify(msg);
+        return { result: r.result };
+      } catch (e) {
+        if (!silent) notify(e.message, true);
+        return { error: e.message };
+      }
+    };
+    const ctx = {
+      db,
+      a,
+      dispatch,
+      notify,
+      go,
+      openTask: (id) => {
+        setBell(false);
+        setDetail(id);
+      },
+      editTask: (t) => setForm(t),
+      replaceDb: (next, msg) => {
+        persist(next);
+        notify(msg);
+        setDetail(null);
+        logout();
+      }
+    };
+    const badge = { tugas: alerts.filter((x) => x.level === "crit").length, bukti: a.tasks.filter((t) => a.canVerify(t) || a.canPrecheck(t) && !t.precheck).length };
+    return /* @__PURE__ */ React.createElement(AppCtx.Provider, { value: ctx }, /* @__PURE__ */ React.createElement("div", { className: "shell" }, drawer && /* @__PURE__ */ React.createElement("div", { className: "scrim", onClick: () => setDrawer(false) }), /* @__PURE__ */ React.createElement("nav", { className: "side" + (drawer ? " open" : ""), "aria-label": "Menu utama" }, /* @__PURE__ */ React.createElement("div", { className: "brand" }, /* @__PURE__ */ React.createElement("b", null, "KOPDES"), " WORKPLAN", /* @__PURE__ */ React.createElement("small", null, db.settings.koperasi)), allowed.map((k) => /* @__PURE__ */ React.createElement("button", { key: k, className: k === page ? "on" : "", "aria-current": k === page ? "page" : void 0, onClick: () => go(k) }, /* @__PURE__ */ React.createElement(Icon, { n: k }), /* @__PURE__ */ React.createElement("span", null, NAV[k][0]), badge[k] > 0 && /* @__PURE__ */ React.createElement("em", null, badge[k]))), /* @__PURE__ */ React.createElement("div", { className: "me" }, /* @__PURE__ */ React.createElement("b", null, user.name), /* @__PURE__ */ React.createElement("small", null, ROLE_LABEL[a.role], user.unitId ? " · " + unitName(db, user.unitId) : ""), /* @__PURE__ */ React.createElement("button", { onClick: logout }, /* @__PURE__ */ React.createElement(Icon, { n: "out", s: 16 }), /* @__PURE__ */ React.createElement("span", null, "Keluar / ganti akun")))), /* @__PURE__ */ React.createElement("div", { className: "main" }, /* @__PURE__ */ React.createElement("header", { className: "top" }, /* @__PURE__ */ React.createElement("button", { className: "icon-btn burger", onClick: () => setDrawer(true), "aria-label": "Buka menu" }, /* @__PURE__ */ React.createElement(Icon, { n: "menu" })), /* @__PURE__ */ React.createElement("h1", null, title), /* @__PURE__ */ React.createElement("button", { className: "icon-btn bell", onClick: () => setBell(!bell), "aria-label": `Notifikasi, ${alerts.length} item`, "aria-expanded": bell }, /* @__PURE__ */ React.createElement(Icon, { n: "bell" }), alerts.length > 0 && /* @__PURE__ */ React.createElement("em", null, alerts.length)), bell && /* @__PURE__ */ React.createElement("div", { className: "bell-pop" }, !alerts.length && /* @__PURE__ */ React.createElement("p", { className: "muted" }, "Tidak ada notifikasi."), alerts.map((x) => /* @__PURE__ */ React.createElement("button", { key: x.t.id, onClick: () => ctx.openTask(x.t.id) }, /* @__PURE__ */ React.createElement(Badge, { tone: x.level }, x.text), /* @__PURE__ */ React.createElement("span", null, x.t.title))))), db.meta.isSample && /* @__PURE__ */ React.createElement("div", { className: "sample", role: "note" }, /* @__PURE__ */ React.createElement("b", null, "DATA CONTOH."), " Semua nama dan angka fiktif, bukan data koperasi sebenarnya.", a.isMgr && /* @__PURE__ */ React.createElement("button", { className: "link", onClick: () => go("pengaturan") }, "Mulai dengan data sendiri")), !saveOk && /* @__PURE__ */ React.createElement("div", { className: "alert crit" }, "Data gagal disimpan (penyimpanan penuh atau diblokir). Perubahan akan hilang saat halaman dimuat ulang."), /* @__PURE__ */ React.createElement("div", { className: "content" }, /* @__PURE__ */ React.createElement(Page, { key: user.id, initialStatus: route.status }))), detail && /* @__PURE__ */ React.createElement(TaskDetail, { key: detail, id: detail, onClose: () => setDetail(null) }), form && /* @__PURE__ */ React.createElement(TaskForm, { task: form, onClose: () => setForm(null) }), toast && /* @__PURE__ */ React.createElement("div", { className: "toast" + (toast.bad ? " bad" : ""), role: "status" }, toast.msg)));
+  }
+  function Root() {
+    const [st, setSt] = React.useState({ phase: "loading" });
+    const boot = async () => {
+      setSt({ phase: "loading" });
+      if (repository.tok()) {
+        const j = await repository.load();
+        if (j && j.db) { repository.me = j.me; return setSt({ phase: "app", db: j.db }); }
+      }
+      const pub = await repository.publicInfo();
+      setSt(pub && !pub.fail ? { phase: "login", pub } : { phase: "down", msg: pub && pub.fail });
+    };
+    React.useEffect(() => { boot(); }, []);
+    if (st.phase === "loading") return React.createElement("p", { className: "muted center", style: { padding: 40 } }, "Memuat...");
+    if (st.phase === "down") return React.createElement("div", { className: "center", style: { padding: 40 } }, React.createElement("p", null, st.msg || "Server tidak dapat dihubungi."), React.createElement("button", { className: "btn", onClick: boot }, "Coba lagi"));
+    if (st.phase === "login") return React.createElement(Login, { db: st.pub, onLogin: async (id) => {
+      const j = await repository.load();
+      if (j && j.db) { repository.me = id; setSt({ phase: "app", db: j.db }); }
+    } });
+    return React.createElement(App, { initial: st.db });
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(Root, null));
+})();
+</script>
+</body></html>

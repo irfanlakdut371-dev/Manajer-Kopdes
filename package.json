@@ -1,0 +1,10 @@
+{
+  "name": "kopdes-workplan",
+  "version": "2.0.0",
+  "private": true,
+  "description": "KOPDES WORKPLAN: rencana kerja dan penilaian kinerja pegawai koperasi desa",
+  "scripts": {
+    "dev": "STORE=memory AUTH_SECRET=dev-secret-dev-secret-dev-secret-0123 MANAGER_PIN=123456 node dev.js",
+    "test": "node test/e2e.js"
+  }
+}
